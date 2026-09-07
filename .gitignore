@@ -1,0 +1,7 @@
+node_modules
+dist
+.pnpm-store
+.env
+coverage
+*.log
+apple_accounts.json

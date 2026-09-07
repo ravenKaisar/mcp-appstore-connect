@@ -1,0 +1,45 @@
+{
+  "name": "@kaisar/mcp-appstore-connect",
+  "version": "1.0.0",
+  "description": "App Store Connect MCP server with stdio and remote HTTP gateway modes.",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "bin": {
+    "mcp-appstore-connect": "dist/src/stdio.js"
+  },
+  "files": [
+    "dist/src",
+    "README.md",
+    "docs"
+  ],
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "pnpm run clean && tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "dev:stdio": "tsx src/stdio.ts",
+    "start": "node dist/src/index.js",
+    "start:stdio": "node dist/src/stdio.js",
+    "test": "vitest run",
+    "validate:config": "tsx src/scripts/validateConfig.ts",
+    "prepublishOnly": "pnpm run build && pnpm test"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.5",
+    "express": "^4.19.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.7.4",
+    "tsx": "^4.19.1",
+    "typescript": "^5.6.2",
+    "vitest": "^2.1.1"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "pnpm@11.7.0"
+}

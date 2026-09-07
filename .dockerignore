@@ -1,0 +1,10 @@
+node_modules
+dist
+.git
+.env
+coverage
+*.log
+apple_accounts.json
+secrets
+README.md
+tests

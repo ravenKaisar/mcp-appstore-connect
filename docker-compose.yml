@@ -1,0 +1,13 @@
+services:
+  mcp-appstore-connect:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      MCP_SERVER_TOKEN: "${MCP_SERVER_TOKEN:?Set MCP_SERVER_TOKEN in .env or your shell}"
+      APPLE_ACCOUNTS_FILE: /run/secrets/apple_accounts.json
+    volumes:
+      - ./secrets/apple_accounts.json:/run/secrets/apple_accounts.json:ro
+    restart: unless-stopped
