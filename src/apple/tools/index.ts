@@ -471,11 +471,11 @@ export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
           limit: input.limit ?? 100
         });
       } catch (error) {
-        if (isAppleApiError(error, 404, "appEncryptionDeclarations")) {
+        if (isAppleApiError(error, 404, "appEncryptionDeclarations") || isAppleApiError(error, 403)) {
           return unavailableAppleRelationship(
             input.appId,
             "appEncryptionDeclarations",
-            "Apple reported that appEncryptionDeclarations is not available for this app/account."
+            "Apple reported that appEncryptionDeclarations is not available for this app/account, or this API key lacks the required permission."
           );
         }
         throw error;
@@ -491,7 +491,7 @@ export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
       try {
         return await client.get(`/apps/${encodeURIComponent(input.appId)}/ciProduct`);
       } catch (error) {
-        if (isAppleApiError(error, 404)) {
+        if (isAppleApiError(error, 404) || isAppleApiError(error, 403)) {
           return unavailableAppleRelationship(
             input.appId,
             "ciProduct",
@@ -611,10 +611,10 @@ export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
     ["list_app_events", "appEvents", "List App Store events for an app.", true],
     ["list_beta_feedback_crash_submissions", "betaFeedbackCrashSubmissions", "List TestFlight crash feedback submissions for an app.", true],
     ["list_background_assets", "backgroundAssets", "List background assets for an app.", true],
-    ["get_alternative_distribution_key", "alternativeDistributionKey", "Read the alternative distribution key for an app.", false],
+    ["get_alternative_distribution_key", "alternativeDistributionKey", "Read the alternative distribution key for an app.", false, undefined, true],
     ["list_analytics_report_requests", "analyticsReportRequests", "Read analytics report requests for an app.", true],
-    ["list_webhooks", "webhooks", "List webhooks for an app.", true],
-    ["get_android_to_ios_app_mapping_details", "androidToIosAppMappingDetails", "Read Android-to-iOS app mapping details for an app.", false]
+    ["list_webhooks", "webhooks", "List webhooks for an app.", true, undefined, true],
+    ["get_android_to_ios_app_mapping_details", "androidToIosAppMappingDetails", "Read Android-to-iOS app mapping details for an app.", false, undefined, true]
   ]),
   {
     name: "get_beta_tester_usages",
@@ -831,15 +831,16 @@ function appIdInputSchema(): Tool["inputSchema"] {
 }
 
 function createAppRouteTools(
-  definitions: Array<[name: string, path: string, description: string, hasLimit: boolean, accept?: string | null]>
+  definitions: Array<[name: string, path: string, description: string, hasLimit: boolean, accept?: string | null, gracefulNotAvailable?: boolean]>
 ): AppleToolDefinition[] {
-  return definitions.map(([name, path, description, hasLimit, accept]) =>
+  return definitions.map(([name, path, description, hasLimit, accept, gracefulNotAvailable]) =>
     createAppRouteTool({
       name,
       path,
       description,
       defaultLimit: hasLimit ? 100 : undefined,
-      accept
+      accept,
+      gracefulNotAvailable
     })
   );
 }
@@ -850,6 +851,7 @@ function createAppRouteTool(options: {
   description: string;
   defaultLimit?: number;
   accept?: string | null;
+  gracefulNotAvailable?: boolean;
 }): AppleToolDefinition {
   return {
     name: options.name,
@@ -859,9 +861,24 @@ function createAppRouteTool(options: {
       const input = appRouteSchema.parse(args ?? {});
       const path = `/apps/${encodeURIComponent(input.appId)}/${options.path}`;
       const query = routeQuery(input, options.defaultLimit);
-      return options.accept === undefined
-        ? await client.get(path, query)
-        : await client.get(path, query, { accept: options.accept });
+      const fetchResult = () => options.accept === undefined
+        ? client.get(path, query)
+        : client.get(path, query, { accept: options.accept });
+      if (!options.gracefulNotAvailable) {
+        return await fetchResult();
+      }
+      try {
+        return await fetchResult();
+      } catch (error) {
+        if (isAppleApiError(error, 404) || isAppleApiError(error, 403)) {
+          return unavailableAppleRelationship(
+            input.appId,
+            options.path,
+            `Apple reported that ${options.path} is not available for this app/account, or this API key lacks the required permission.`
+          );
+        }
+        throw error;
+      }
     }
   };
 }
