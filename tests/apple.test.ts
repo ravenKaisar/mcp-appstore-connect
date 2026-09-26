@@ -459,9 +459,15 @@ describe("manual Apple tools", () => {
     ["get_app_event", "event-id", "/appEvents/event-id", {}],
     ["list_app_event_localizations", "event-id", "/appEvents/event-id/localizations", { limit: 100 }],
     // Custom product page versions
+    ["get_custom_product_page", "cpp-id", "/appCustomProductPages/cpp-id", {}],
     ["list_custom_product_page_versions", "cpp-id", "/appCustomProductPages/cpp-id/appCustomProductPageVersions", { limit: 100 }],
     ["get_custom_product_page_version", "cpp-version-id", "/appCustomProductPageVersions/cpp-version-id", {}],
-    ["list_custom_product_page_localizations", "cpp-version-id", "/appCustomProductPageVersions/cpp-version-id/appCustomProductPageLocalizations", { limit: 100 }]
+    ["list_custom_product_page_localizations", "cpp-version-id", "/appCustomProductPageVersions/cpp-version-id/appCustomProductPageLocalizations", { limit: 100 }],
+    // Custom product page localization detail
+    ["get_custom_product_page_localization", "cpp-loc-id", "/appCustomProductPageLocalizations/cpp-loc-id", {}],
+    ["list_cpp_localization_preview_sets", "cpp-loc-id", "/appCustomProductPageLocalizations/cpp-loc-id/appPreviewSets", { limit: 100 }],
+    ["list_cpp_localization_screenshot_sets", "cpp-loc-id", "/appCustomProductPageLocalizations/cpp-loc-id/appScreenshotSets", { limit: 100 }],
+    ["list_cpp_localization_search_keywords", "cpp-loc-id", "/appCustomProductPageLocalizations/cpp-loc-id/searchKeywords", { limit: 100 }]
   ])("calls %s with the expected resource route", async (toolName, id, expectedPath, expectedQuery) => {
     const client = fakeClient();
     vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
@@ -744,6 +750,248 @@ describe("manual Apple tools", () => {
       limit: 100,
       "filter[diagnosticType]": "HANG"
     });
+  });
+});
+
+describe("Bundle ID tools", () => {
+  it("lists bundle IDs via the /bundleIds collection endpoint", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_bundle_ids", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/bundleIds", { limit: 100 });
+  });
+
+  it.each([
+    ["get_bundle_id", "bundle-id-1", "/bundleIds/bundle-id-1", {}],
+    ["get_bundle_id_app", "bundle-id-1", "/bundleIds/bundle-id-1/app", {}],
+    ["list_bundle_id_profiles", "bundle-id-1", "/bundleIds/bundle-id-1/profiles", { limit: 100 }],
+    ["list_bundle_id_capabilities", "bundle-id-1", "/bundleIds/bundle-id-1/bundleIdCapabilities", { limit: 100 }]
+  ])("calls %s with the expected resource route", async (toolName, id, expectedPath, expectedQuery) => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool(toolName, client, { id });
+
+    expect(client.get).toHaveBeenCalledWith(expectedPath, expectedQuery);
+  });
+
+  it("exposes all bundle ID tools in the definition list", () => {
+    const names = APPLE_TOOL_DEFINITIONS.map((t) => t.name);
+    expect(names).toContain("list_bundle_ids");
+    expect(names).toContain("get_bundle_id");
+    expect(names).toContain("get_bundle_id_app");
+    expect(names).toContain("list_bundle_id_profiles");
+    expect(names).toContain("list_bundle_id_capabilities");
+  });
+});
+
+describe("Xcode Cloud tools", () => {
+  it("lists CI products via the /ciProducts collection endpoint", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_ci_products", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/ciProducts", { limit: 100 });
+  });
+
+  it("lists CI macOS versions via the /ciMacOsVersions collection endpoint", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_ci_macos_versions", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/ciMacOsVersions", { limit: 100 });
+  });
+
+  it("lists CI Xcode versions via the /ciXcodeVersions collection endpoint", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_ci_xcode_versions", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/ciXcodeVersions", { limit: 100 });
+  });
+
+  it.each([
+    ["get_ci_workflow", "workflow-1", "/ciWorkflows/workflow-1", {}],
+    ["list_ci_product_workflows", "product-1", "/ciProducts/product-1/workflows", { limit: 100 }],
+    ["list_ci_product_build_runs", "product-1", "/ciProducts/product-1/buildRuns", { limit: 100 }],
+    ["get_ci_build_run", "build-run-1", "/ciBuildRuns/build-run-1", {}],
+    ["list_ci_build_run_actions", "build-run-1", "/ciBuildRuns/build-run-1/actions", { limit: 100 }],
+    ["get_ci_build_action", "action-1", "/ciBuildActions/action-1", {}],
+    ["list_ci_build_action_artifacts", "action-1", "/ciBuildActions/action-1/artifacts", { limit: 100 }],
+    ["list_ci_build_action_issues", "action-1", "/ciBuildActions/action-1/issues", { limit: 100 }],
+    ["list_ci_build_action_test_results", "action-1", "/ciBuildActions/action-1/testResults", { limit: 100 }],
+    ["get_ci_artifact", "artifact-1", "/ciArtifacts/artifact-1", {}]
+  ])("calls %s with the expected resource route", async (toolName, id, expectedPath, expectedQuery) => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool(toolName, client, { id });
+
+    expect(client.get).toHaveBeenCalledWith(expectedPath, expectedQuery);
+  });
+
+  it("exposes all Xcode Cloud tools in the definition list", () => {
+    const names = APPLE_TOOL_DEFINITIONS.map((t) => t.name);
+    for (const name of [
+      "list_ci_products", "get_ci_workflow", "list_ci_product_workflows",
+      "list_ci_product_build_runs", "get_ci_build_run", "list_ci_build_run_actions",
+      "get_ci_build_action", "list_ci_build_action_artifacts", "list_ci_build_action_issues",
+      "list_ci_build_action_test_results", "get_ci_artifact",
+      "list_ci_macos_versions", "list_ci_xcode_versions"
+    ]) {
+      expect(names).toContain(name);
+    }
+  });
+});
+
+describe("SCM provider and repository tools", () => {
+  it("lists SCM providers via the /scmProviders collection endpoint", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_scm_providers", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/scmProviders", { limit: 100 });
+  });
+
+  it("lists SCM repositories via the /scmRepositories collection endpoint", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_scm_repositories", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/scmRepositories", { limit: 100 });
+  });
+
+  it.each([
+    ["get_scm_provider", "provider-1", "/scmProviders/provider-1", {}],
+    ["list_scm_provider_repositories", "provider-1", "/scmProviders/provider-1/repositories", { limit: 100 }],
+    ["get_scm_repository", "repo-1", "/scmRepositories/repo-1", {}],
+    ["list_scm_repository_git_references", "repo-1", "/scmRepositories/repo-1/gitReferences", { limit: 100 }],
+    ["list_scm_repository_pull_requests", "repo-1", "/scmRepositories/repo-1/pullRequests", { limit: 100 }],
+    ["get_scm_pull_request", "pr-1", "/scmPullRequests/pr-1", {}],
+    ["get_scm_git_reference", "ref-1", "/scmGitReferences/ref-1", {}]
+  ])("calls %s with the expected resource route", async (toolName, id, expectedPath, expectedQuery) => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool(toolName, client, { id });
+
+    expect(client.get).toHaveBeenCalledWith(expectedPath, expectedQuery);
+  });
+
+  it("exposes all SCM tools in the definition list", () => {
+    const names = APPLE_TOOL_DEFINITIONS.map((t) => t.name);
+    for (const name of [
+      "list_scm_providers", "get_scm_provider", "list_scm_provider_repositories",
+      "list_scm_repositories", "get_scm_repository",
+      "list_scm_repository_git_references", "list_scm_repository_pull_requests",
+      "get_scm_pull_request", "get_scm_git_reference"
+    ]) {
+      expect(names).toContain(name);
+    }
+  });
+});
+
+describe("Webhook tools", () => {
+  it("reads a webhook by id", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: { id: "webhook-1", type: "webhooks" } });
+
+    await callAppleTool("get_webhook", client, { id: "webhook-1" });
+
+    expect(client.get).toHaveBeenCalledWith("/webhooks/webhook-1", {});
+  });
+
+  it("lists webhook deliveries by webhook id", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_webhook_deliveries", client, { id: "webhook-1" });
+
+    expect(client.get).toHaveBeenCalledWith("/webhooks/webhook-1/deliveries", { limit: 100 });
+  });
+
+  it("exposes get_webhook and list_webhook_deliveries in the definition list", () => {
+    const names = APPLE_TOOL_DEFINITIONS.map((t) => t.name);
+    expect(names).toContain("get_webhook");
+    expect(names).toContain("list_webhook_deliveries");
+  });
+});
+
+describe("Featuring Nomination tools", () => {
+  it("lists nominations via the /nominations collection endpoint", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_nominations", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/nominations", { limit: 100 });
+  });
+
+  it("reads a nomination by id", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: { id: "nom-1", type: "nominations" } });
+
+    await callAppleTool("get_nomination", client, { id: "nom-1" });
+
+    expect(client.get).toHaveBeenCalledWith("/nominations/nom-1", {});
+  });
+
+  it("exposes list_nominations and get_nomination in the definition list", () => {
+    const names = APPLE_TOOL_DEFINITIONS.map((t) => t.name);
+    expect(names).toContain("list_nominations");
+    expect(names).toContain("get_nomination");
+  });
+});
+
+describe("Performance overview and Alternative Distribution tools", () => {
+  it("reads performance overview for an app by id", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: {} });
+
+    await callAppleTool("get_app_performance_overview", client, { id: "1637906029" });
+
+    expect(client.get).toHaveBeenCalledWith("/apps/1637906029/performanceOverviews", {});
+  });
+
+  it("exposes get_app_performance_overview in the definition list", () => {
+    const names = APPLE_TOOL_DEFINITIONS.map((t) => t.name);
+    expect(names).toContain("get_app_performance_overview");
+  });
+
+  it("lists alternative distribution domains via the collection endpoint", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_alternative_distribution_domains", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/alternativeDistributionDomains", { limit: 100 });
+  });
+
+  it("exposes list_alternative_distribution_domains in the definition list", () => {
+    const names = APPLE_TOOL_DEFINITIONS.map((t) => t.name);
+    expect(names).toContain("list_alternative_distribution_domains");
+  });
+});
+
+describe("Custom product page tools", () => {
+  it("exposes all custom product page tools in the definition list", () => {
+    const names = APPLE_TOOL_DEFINITIONS.map((t) => t.name);
+    expect(names).toContain("list_app_custom_product_pages");
+    expect(names).toContain("get_custom_product_page");
+    expect(names).toContain("list_custom_product_page_versions");
+    expect(names).toContain("get_custom_product_page_version");
+    expect(names).toContain("list_custom_product_page_localizations");
+    expect(names).toContain("get_custom_product_page_localization");
+    expect(names).toContain("list_cpp_localization_preview_sets");
+    expect(names).toContain("list_cpp_localization_screenshot_sets");
+    expect(names).toContain("list_cpp_localization_search_keywords");
   });
 });
 

@@ -767,14 +767,129 @@ export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
     ["get_app_event", "/appEvents/{id}", "Read a specific in-app event including referenceName, badge, eventState, purchaseRequirement, priority, purpose, deepLink, and territorySchedules. Use the event id from list_app_events.", false],
     ["list_app_event_localizations", "/appEvents/{id}/localizations", "List all localizations for a specific in-app event, including locale, name, shortDescription, and longDescription. Use the event id from list_app_events.", true],
     // Custom product page versions (use appCustomProductPage id from list_app_custom_product_pages)
+    ["get_custom_product_page", "/appCustomProductPages/{id}", "Read a specific custom product page. Use the appCustomProductPage id from list_app_custom_product_pages.", false],
     ["list_custom_product_page_versions", "/appCustomProductPages/{id}/appCustomProductPageVersions", "List all versions for a custom product page. Use the appCustomProductPage id from list_app_custom_product_pages.", true],
     ["get_custom_product_page_version", "/appCustomProductPageVersions/{id}", "Read a specific custom product page version.", false],
-    ["list_custom_product_page_localizations", "/appCustomProductPageVersions/{id}/appCustomProductPageLocalizations", "List all localizations for a custom product page version. Use the version id from list_custom_product_page_versions.", true]
+    ["list_custom_product_page_localizations", "/appCustomProductPageVersions/{id}/appCustomProductPageLocalizations", "List all localizations for a custom product page version. Use the version id from list_custom_product_page_versions.", true],
+    // Custom product page localization detail (use localization id from list_custom_product_page_localizations)
+    ["get_custom_product_page_localization", "/appCustomProductPageLocalizations/{id}", "Read a specific custom product page localization including locale, promotionalText, and keywords. Use the localization id from list_custom_product_page_localizations.", false],
+    ["list_cpp_localization_preview_sets", "/appCustomProductPageLocalizations/{id}/appPreviewSets", "List app preview sets for a custom product page localization. Use the localization id from list_custom_product_page_localizations.", true],
+    ["list_cpp_localization_screenshot_sets", "/appCustomProductPageLocalizations/{id}/appScreenshotSets", "List app screenshot sets for a custom product page localization. Use the localization id from list_custom_product_page_localizations.", true],
+    ["list_cpp_localization_search_keywords", "/appCustomProductPageLocalizations/{id}/searchKeywords", "List search keywords for a custom product page localization. Use the localization id from list_custom_product_page_localizations.", true]
   ]),
   createCollectionRouteTool({
     name: "list_users",
     path: "/users",
-    description: "List App Store Connect users visible to this API key.",
+    description: "List App Store Connect users visible to this API key. Attributes include username, firstName, lastName, email, roles (ADMIN, FINANCE, TECHNICAL, SALES, MARKETING, DEVELOPER, ACCOUNT_HOLDER, READ_ONLY, APP_MANAGER, ACCESS_TO_REPORTS, CUSTOMER_SUPPORT), allAppsVisible, and provisioningAllowed. Supports filter[roles], filter[username], filter[visibleApps], and sort.",
+    defaultLimit: 100
+  }),
+  ...createResourceRouteTools([
+    ["get_user", "/users/{id}", "Read a single App Store Connect user by their resource id. Returns attributes including username, firstName, lastName, email, roles, allAppsVisible, and provisioningAllowed.", false],
+    ["list_user_visible_apps", "/users/{id}/visibleApps", "List the apps visible to a specific App Store Connect user. Use the user resource id from list_users.", true]
+  ]),
+  createCollectionRouteTool({
+    name: "list_user_invitations",
+    path: "/userInvitations",
+    description: "List pending App Store Connect user invitations. Attributes include email, firstName, lastName, roles, allAppsVisible, and provisioningAllowed. Supports filter[roles], filter[email], filter[visibleApps], and sort.",
+    defaultLimit: 100
+  }),
+  ...createResourceRouteTools([
+    ["get_user_invitation", "/userInvitations/{id}", "Read a single pending App Store Connect user invitation by its resource id. Returns attributes including email, firstName, lastName, roles, allAppsVisible, and provisioningAllowed.", false],
+    ["list_user_invitation_visible_apps", "/userInvitations/{id}/visibleApps", "List the apps associated with a specific App Store Connect user invitation. Use the invitation resource id from list_user_invitations.", true]
+  ]),
+  createCollectionRouteTool({
+    name: "list_sandbox_testers",
+    path: "/sandboxTesters",
+    description: "List sandbox Apple ID testers for this App Store Connect account. Attributes include firstName, lastName, and appleId. Supports filter[firstName], filter[lastName], filter[appleId], and sort.",
+    defaultLimit: 100
+  }),
+  // Bundle IDs
+  createCollectionRouteTool({
+    name: "list_bundle_ids",
+    path: "/bundleIds",
+    description: "List bundle IDs registered to this Apple developer account. Attributes include identifier, name, platform (IOS, MAC_OS, UNIVERSAL), and seedId. Supports filter[identifier], filter[name], filter[platform], filter[seedId], and sort.",
+    defaultLimit: 100
+  }),
+  ...createResourceRouteTools([
+    ["get_bundle_id", "/bundleIds/{id}", "Read information about a specific bundle ID. Returns identifier, name, platform, and seedId.", false],
+    ["get_bundle_id_app", "/bundleIds/{id}/app", "Read the app associated with a specific bundle ID. Use the bundle ID resource id from list_bundle_ids.", false],
+    ["list_bundle_id_profiles", "/bundleIds/{id}/profiles", "List provisioning profiles for a specific bundle ID. Use the bundle ID resource id from list_bundle_ids.", true],
+    ["list_bundle_id_capabilities", "/bundleIds/{id}/bundleIdCapabilities", "List capabilities enabled for a specific bundle ID. Returns capabilityType and settings.", true]
+  ]),
+  // Xcode Cloud
+  createCollectionRouteTool({
+    name: "list_ci_products",
+    path: "/ciProducts",
+    description: "List Xcode Cloud products. Attributes include name, createdDate, and productType (APP, FRAMEWORK). Supports filter[name].",
+    defaultLimit: 100
+  }),
+  ...createResourceRouteTools([
+    ["get_ci_workflow", "/ciWorkflows/{id}", "Read details for a specific Xcode Cloud workflow including actions and start conditions.", false],
+    ["list_ci_product_workflows", "/ciProducts/{id}/workflows", "List all Xcode Cloud workflows for a specific product. Use the product id from list_ci_products.", true],
+    ["list_ci_product_build_runs", "/ciProducts/{id}/buildRuns", "List all Xcode Cloud build runs for a specific product. Use the product id from list_ci_products.", true],
+    ["get_ci_build_run", "/ciBuildRuns/{id}", "Read details for a specific Xcode Cloud build run. Attributes include executionProgress, completionStatus, startedDate, finishedDate, and number.", false],
+    ["list_ci_build_run_actions", "/ciBuildRuns/{id}/actions", "List all actions performed in a specific Xcode Cloud build run.", true],
+    ["get_ci_build_action", "/ciBuildActions/{id}", "Read details for a specific Xcode Cloud build action.", false],
+    ["list_ci_build_action_artifacts", "/ciBuildActions/{id}/artifacts", "List artifacts produced by a specific Xcode Cloud build action.", true],
+    ["list_ci_build_action_issues", "/ciBuildActions/{id}/issues", "List issues from a specific Xcode Cloud build action.", true],
+    ["list_ci_build_action_test_results", "/ciBuildActions/{id}/testResults", "List test results for a specific Xcode Cloud build action.", true],
+    ["get_ci_artifact", "/ciArtifacts/{id}", "Read details for a specific Xcode Cloud artifact including its download URL.", false]
+  ]),
+  createCollectionRouteTool({
+    name: "list_ci_macos_versions",
+    path: "/ciMacOsVersions",
+    description: "List macOS versions available for Xcode Cloud workflow environment configuration.",
+    defaultLimit: 100
+  }),
+  createCollectionRouteTool({
+    name: "list_ci_xcode_versions",
+    path: "/ciXcodeVersions",
+    description: "List Xcode versions available for Xcode Cloud workflow environment configuration.",
+    defaultLimit: 100
+  }),
+  // SCM providers and repositories (Xcode Cloud source control)
+  createCollectionRouteTool({
+    name: "list_scm_providers",
+    path: "/scmProviders",
+    description: "List SCM providers connected to Xcode Cloud such as GitHub, Bitbucket, or GitLab.",
+    defaultLimit: 100
+  }),
+  createCollectionRouteTool({
+    name: "list_scm_repositories",
+    path: "/scmRepositories",
+    description: "List all Git repositories that Xcode Cloud can access. Attributes include httpCloneUrl, sshCloneUrl, and ownerName.",
+    defaultLimit: 100
+  }),
+  ...createResourceRouteTools([
+    ["get_scm_provider", "/scmProviders/{id}", "Read details for a specific SCM provider connected to Xcode Cloud.", false],
+    ["list_scm_provider_repositories", "/scmProviders/{id}/repositories", "List Git repositories accessible via a specific SCM provider. Use the provider id from list_scm_providers.", true],
+    ["get_scm_repository", "/scmRepositories/{id}", "Read details for a specific Git repository that Xcode Cloud can access.", false],
+    ["list_scm_repository_git_references", "/scmRepositories/{id}/gitReferences", "List all Git references (branches and tags) for a specific repository. Use the repository id from list_scm_repositories.", true],
+    ["list_scm_repository_pull_requests", "/scmRepositories/{id}/pullRequests", "List all pull requests for a specific repository. Use the repository id from list_scm_repositories.", true],
+    ["get_scm_pull_request", "/scmPullRequests/{id}", "Read details for a specific pull request including source branch, destination branch, and merge status.", false],
+    ["get_scm_git_reference", "/scmGitReferences/{id}", "Read details for a specific Git reference (branch or tag).", false]
+  ]),
+  // Webhooks (top-level resource)
+  ...createResourceRouteTools([
+    ["get_webhook", "/webhooks/{id}", "Read configuration details for a specific webhook including URL, secret, and active status. Use the webhook id from list_webhooks.", false],
+    ["list_webhook_deliveries", "/webhooks/{id}/deliveries", "List delivery attempts for a specific webhook. Each delivery includes event type, payload, HTTP status, and response body.", true]
+  ]),
+  // Featuring Nominations
+  createCollectionRouteTool({
+    name: "list_nominations",
+    path: "/nominations",
+    description: "List all app featuring nominations submitted to Apple. Attributes include appName, nominationType, requestedTerritory, releaseDate, and submittedDate.",
+    defaultLimit: 100
+  }),
+  ...createResourceRouteTools([
+    ["get_nomination", "/nominations/{id}", "Read details for a specific featuring nomination. Use the nomination id from list_nominations.", false],
+    ["get_app_performance_overview", "/apps/{id}/performanceOverviews", "Read aggregated performance overview data for an app. Use the app resource id from list_apps.", false]
+  ]),
+  // Alternative Distribution
+  createCollectionRouteTool({
+    name: "list_alternative_distribution_domains",
+    path: "/alternativeDistributionDomains",
+    description: "List alternative distribution domains configured for this Apple developer account. Attributes include domain, referenceName, createdDate, and domainType.",
     defaultLimit: 100
   }),
   createCollectionRouteTool({
