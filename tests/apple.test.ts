@@ -458,6 +458,13 @@ describe("manual Apple tools", () => {
     // App events detail
     ["get_app_event", "event-id", "/appEvents/event-id", {}],
     ["list_app_event_localizations", "event-id", "/appEvents/event-id/localizations", { limit: 100 }],
+    // App event localization detail
+    ["get_app_event_localization", "loc-id", "/appEventLocalizations/loc-id", {}],
+    ["list_app_event_screenshots", "loc-id", "/appEventLocalizations/loc-id/appEventScreenshots", { limit: 100 }],
+    ["list_app_event_video_clips", "loc-id", "/appEventLocalizations/loc-id/appEventVideoClips", { limit: 100 }],
+    // App event media
+    ["get_app_event_screenshot", "screenshot-id", "/appEventScreenshots/screenshot-id", {}],
+    ["get_app_event_video_clip", "clip-id", "/appEventVideoClips/clip-id", {}],
     // Custom product page versions
     ["get_custom_product_page", "cpp-id", "/appCustomProductPages/cpp-id", {}],
     ["list_custom_product_page_versions", "cpp-id", "/appCustomProductPages/cpp-id/appCustomProductPageVersions", { limit: 100 }],
@@ -977,6 +984,20 @@ describe("Performance overview and Alternative Distribution tools", () => {
   it("exposes list_alternative_distribution_domains in the definition list", () => {
     const names = APPLE_TOOL_DEFINITIONS.map((t) => t.name);
     expect(names).toContain("list_alternative_distribution_domains");
+  });
+});
+
+describe("App event tools", () => {
+  it("exposes all app event tools in the definition list", () => {
+    const names = APPLE_TOOL_DEFINITIONS.map((t) => t.name);
+    expect(names).toContain("list_app_events");
+    expect(names).toContain("get_app_event");
+    expect(names).toContain("list_app_event_localizations");
+    expect(names).toContain("get_app_event_localization");
+    expect(names).toContain("list_app_event_screenshots");
+    expect(names).toContain("list_app_event_video_clips");
+    expect(names).toContain("get_app_event_screenshot");
+    expect(names).toContain("get_app_event_video_clip");
   });
 });
 

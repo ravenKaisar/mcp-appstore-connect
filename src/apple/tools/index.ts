@@ -766,6 +766,13 @@ export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
     // App events detail (use appEvent id from list_app_events)
     ["get_app_event", "/appEvents/{id}", "Read a specific in-app event including referenceName, badge, eventState, purchaseRequirement, priority, purpose, deepLink, and territorySchedules. Use the event id from list_app_events.", false],
     ["list_app_event_localizations", "/appEvents/{id}/localizations", "List all localizations for a specific in-app event, including locale, name, shortDescription, and longDescription. Use the event id from list_app_events.", true],
+    // App event localization detail (use localization id from list_app_event_localizations)
+    ["get_app_event_localization", "/appEventLocalizations/{id}", "Read a specific in-app event localization including locale, name, shortDescription, longDescription, and publishedDate. Use the localization id from list_app_event_localizations.", false],
+    ["list_app_event_screenshots", "/appEventLocalizations/{id}/appEventScreenshots", "List screenshots for a specific in-app event localization. Use the localization id from list_app_event_localizations.", true],
+    ["list_app_event_video_clips", "/appEventLocalizations/{id}/appEventVideoClips", "List video clips for a specific in-app event localization. Use the localization id from list_app_event_localizations.", true],
+    // App event media (use id from list_app_event_screenshots / list_app_event_video_clips)
+    ["get_app_event_screenshot", "/appEventScreenshots/{id}", "Read a specific in-app event screenshot including fileSize, fileName, sourceFileChecksum, imageAsset, and uploadOperations. Use the screenshot id from list_app_event_screenshots.", false],
+    ["get_app_event_video_clip", "/appEventVideoClips/{id}", "Read a specific in-app event video clip including fileSize, fileName, previewFrameTimeCode, videoUrl, and previewImage. Use the video clip id from list_app_event_video_clips.", false],
     // Custom product page versions (use appCustomProductPage id from list_app_custom_product_pages)
     ["get_custom_product_page", "/appCustomProductPages/{id}", "Read a specific custom product page. Use the appCustomProductPage id from list_app_custom_product_pages.", false],
     ["list_custom_product_page_versions", "/appCustomProductPages/{id}/appCustomProductPageVersions", "List all versions for a custom product page. Use the appCustomProductPage id from list_app_custom_product_pages.", true],
