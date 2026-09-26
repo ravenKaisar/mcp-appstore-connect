@@ -146,6 +146,14 @@ const betaTesterUsagesSchema = z.object({
   }
 });
 
+const appCrashesSchema = z.object({
+  appId: appIdSchema,
+  buildId: z.string().trim().min(1).optional(),
+  diagnosticType: z.enum(["CRASH", "DISK_WRITES", "HANG"]).default("CRASH"),
+  platform: z.enum(["IOS", "MAC_OS", "TV_OS", "VISION_OS"]).optional(),
+  limit: limitSchema.optional()
+}).strict();
+
 const listVersionsSchema = z.object({
   appId: appIdSchema,
   limit: limitSchema.optional(),
@@ -640,6 +648,62 @@ export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
       }));
     }
   },
+  {
+    name: "get_app_crashes",
+    description: "Read crash and diagnostic signatures for an app. Fetches the latest build when buildId is omitted. diagnosticType defaults to CRASH. Returns a safe unavailable response on 404 or 403.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        appId: appIdProperty(),
+        buildId: { type: "string", description: "Optional build resource id. When omitted, the most recent build is used." },
+        diagnosticType: { type: "string", enum: ["CRASH", "DISK_WRITES", "HANG"], description: "Diagnostic type filter. Defaults to CRASH." },
+        platform: { type: "string", enum: ["IOS", "MAC_OS", "TV_OS", "VISION_OS"], description: "Optional platform filter applied when fetching the latest build." },
+        limit: { type: "number", minimum: 1, maximum: 200 }
+      },
+      required: ["appId"]
+    },
+    execute: async (client, args) => {
+      const input = appCrashesSchema.parse(args ?? {});
+
+      let buildId = input.buildId;
+      if (!buildId) {
+        const buildsResponse = await client.get(`/apps/${encodeURIComponent(input.appId)}/builds`, compactQuery({
+          limit: 1,
+          "filter[platform]": input.platform
+        }));
+        const builds = resourceArray(buildsResponse);
+        if (builds.length === 0) {
+          return unavailableAppleRelationship(
+            input.appId,
+            "diagnosticSignatures",
+            "No builds found for this app. Upload a build before requesting crash diagnostics."
+          );
+        }
+        buildId = builds[0].id;
+      }
+
+      try {
+        const signaturesResponse = await client.get(`/builds/${encodeURIComponent(buildId)}/diagnosticSignatures`, compactQuery({
+          limit: input.limit ?? 100,
+          "filter[diagnosticType]": input.diagnosticType
+        }));
+        return {
+          buildId,
+          diagnosticType: input.diagnosticType,
+          signatures: resourceArray(signaturesResponse).map(resourceSummary)
+        };
+      } catch (error) {
+        if (isAppleApiError(error, 404) || isAppleApiError(error, 403)) {
+          return unavailableAppleRelationship(
+            input.appId,
+            "diagnosticSignatures",
+            `Apple reported that diagnosticSignatures is not available for build ${buildId}, or this API key lacks the required permission.`
+          );
+        }
+        throw error;
+      }
+    }
+  },
   ...createResourceRouteTools([
     ["list_build_icons", "/builds/{id}/icons", "List all icons for a build.", true],
     ["list_in_app_purchase_versions", "https://api.appstoreconnect.apple.com/v2/inAppPurchases/{id}/versions", "List versions for an in-app purchase.", true],
@@ -688,12 +752,47 @@ export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
     ["list_app_preview_sets", "/appStoreVersionLocalizations/{id}/appPreviewSets", "List app preview sets for an App Store version localization.", true],
     ["list_app_screenshot_sets", "/appStoreVersionLocalizations/{id}/appScreenshotSets", "List app screenshot sets for an App Store version localization.", true],
     ["list_localization_search_keywords", "/appStoreVersionLocalizations/{id}/searchKeywords", "List search keywords for an App Store version localization.", true],
-    ["list_app_screenshots", "/appScreenshotSets/{id}/appScreenshots", "List screenshots for an app screenshot set.", true]
+    ["list_app_screenshots", "/appScreenshotSets/{id}/appScreenshots", "List screenshots for an app screenshot set.", true],
+    // A/B experiment treatments (use experiment id from list_app_store_version_experiments)
+    ["list_app_store_version_experiment_treatments", "https://api.appstoreconnect.apple.com/v2/appStoreVersionExperiments/{id}/appStoreVersionExperimentTreatments", "List all treatment variants for an App Store version A/B experiment. Use the experiment id from list_app_store_version_experiments. Treatment attributes include name, appIcon, appIconName, and promotedDate.", true],
+    ["list_experiment_treatment_localizations", "/appStoreVersionExperimentTreatments/{id}/appStoreVersionExperimentTreatmentLocalizations", "List all localizations for an App Store version experiment treatment. Use the treatment id from list_app_store_version_experiment_treatments.", true],
+    // App Clips — default and advanced experiences (use appClip id from list_app_clips)
+    ["list_app_clip_default_experiences", "/appClips/{id}/appClipDefaultExperiences", "List all default App Clip experiences for an App Clip. Use the appClip id from list_app_clips.", true],
+    ["list_app_clip_advanced_experiences", "/appClips/{id}/appClipAdvancedExperiences", "List all advanced App Clip experiences for an App Clip. Use the appClip id from list_app_clips.", true],
+    ["get_app_clip_default_experience", "/appClipDefaultExperiences/{id}", "Read a specific default App Clip experience.", false],
+    ["list_app_clip_default_experience_localizations", "/appClipDefaultExperiences/{id}/appClipDefaultExperienceLocalizations", "List localizations for a default App Clip experience.", true],
+    // Review submission items (use reviewSubmission id from list_review_submissions)
+    ["list_review_submission_items", "/reviewSubmissions/{id}/items", "List all items in a review submission, such as app versions, custom product pages, in-app events, and experiments bundled for review. Use the reviewSubmission id from list_review_submissions.", true],
+    // App events detail (use appEvent id from list_app_events)
+    ["get_app_event", "/appEvents/{id}", "Read a specific in-app event including referenceName, badge, eventState, purchaseRequirement, priority, purpose, deepLink, and territorySchedules. Use the event id from list_app_events.", false],
+    ["list_app_event_localizations", "/appEvents/{id}/localizations", "List all localizations for a specific in-app event, including locale, name, shortDescription, and longDescription. Use the event id from list_app_events.", true],
+    // Custom product page versions (use appCustomProductPage id from list_app_custom_product_pages)
+    ["list_custom_product_page_versions", "/appCustomProductPages/{id}/appCustomProductPageVersions", "List all versions for a custom product page. Use the appCustomProductPage id from list_app_custom_product_pages.", true],
+    ["get_custom_product_page_version", "/appCustomProductPageVersions/{id}", "Read a specific custom product page version.", false],
+    ["list_custom_product_page_localizations", "/appCustomProductPageVersions/{id}/appCustomProductPageLocalizations", "List all localizations for a custom product page version. Use the version id from list_custom_product_page_versions.", true]
   ]),
   createCollectionRouteTool({
     name: "list_users",
     path: "/users",
     description: "List App Store Connect users visible to this API key.",
+    defaultLimit: 100
+  }),
+  createCollectionRouteTool({
+    name: "list_certificates",
+    path: "/certificates",
+    description: "List signing certificates registered in this Apple developer account. Attributes include displayName, name, certificateType (IOS_DISTRIBUTION, IOS_DEVELOPMENT, MAC_APP_DISTRIBUTION, DEVELOPER_ID_APPLICATION, DISTRIBUTION, etc.), expirationDate, serialNumber, and platform. Supports filter[certificateType], filter[displayName], filter[serialNumber], and sort.",
+    defaultLimit: 100
+  }),
+  createCollectionRouteTool({
+    name: "list_devices",
+    path: "/devices",
+    description: "List devices registered to this Apple developer account. Attributes include udid, name, platform, deviceClass (APPLE_WATCH, IPAD, IPHONE, IPOD, APPLE_TV, MAC, VISION_PRO), status (ENABLED, DISABLED), model, and addedDate. Supports filter[platform], filter[status], filter[name], filter[udid], and sort.",
+    defaultLimit: 100
+  }),
+  createCollectionRouteTool({
+    name: "list_profiles",
+    path: "/profiles",
+    description: "List provisioning profiles for this Apple developer account. Attributes include name, uuid, profileType (IOS_APP_DEVELOPMENT, IOS_APP_STORE, IOS_APP_ADHOC, IOS_APP_INHOUSE, MAC_APP_DEVELOPMENT, MAC_APP_STORE, MAC_APP_DIRECT, TVOS_APP_DEVELOPMENT, TVOS_APP_STORE, TVOS_APP_ADHOC, TVOS_APP_INHOUSE, DEVELOPER_ID_APPLICATION), profileState (ACTIVE, INVALID), expirationDate, and platform. Supports filter[name], filter[profileType], filter[profileState], and sort.",
     defaultLimit: 100
   }),
   createReportRouteTool({

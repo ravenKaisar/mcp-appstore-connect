@@ -444,7 +444,24 @@ describe("manual Apple tools", () => {
     ["list_app_preview_sets", "localization-id", "/appStoreVersionLocalizations/localization-id/appPreviewSets", { limit: 100 }],
     ["list_app_screenshot_sets", "localization-id", "/appStoreVersionLocalizations/localization-id/appScreenshotSets", { limit: 100 }],
     ["list_localization_search_keywords", "localization-id", "/appStoreVersionLocalizations/localization-id/searchKeywords", { limit: 100 }],
-    ["list_app_screenshots", "screenshot-set-id", "/appScreenshotSets/screenshot-set-id/appScreenshots", { limit: 100 }]
+    ["list_app_screenshots", "screenshot-set-id", "/appScreenshotSets/screenshot-set-id/appScreenshots", { limit: 100 }],
+    // A/B experiment treatments
+    ["list_app_store_version_experiment_treatments", "experiment-id", "https://api.appstoreconnect.apple.com/v2/appStoreVersionExperiments/experiment-id/appStoreVersionExperimentTreatments", { limit: 100 }],
+    ["list_experiment_treatment_localizations", "treatment-id", "/appStoreVersionExperimentTreatments/treatment-id/appStoreVersionExperimentTreatmentLocalizations", { limit: 100 }],
+    // App Clips
+    ["list_app_clip_default_experiences", "clip-id", "/appClips/clip-id/appClipDefaultExperiences", { limit: 100 }],
+    ["list_app_clip_advanced_experiences", "clip-id", "/appClips/clip-id/appClipAdvancedExperiences", { limit: 100 }],
+    ["get_app_clip_default_experience", "experience-id", "/appClipDefaultExperiences/experience-id", {}],
+    ["list_app_clip_default_experience_localizations", "experience-id", "/appClipDefaultExperiences/experience-id/appClipDefaultExperienceLocalizations", { limit: 100 }],
+    // Review submission items
+    ["list_review_submission_items", "submission-id", "/reviewSubmissions/submission-id/items", { limit: 100 }],
+    // App events detail
+    ["get_app_event", "event-id", "/appEvents/event-id", {}],
+    ["list_app_event_localizations", "event-id", "/appEvents/event-id/localizations", { limit: 100 }],
+    // Custom product page versions
+    ["list_custom_product_page_versions", "cpp-id", "/appCustomProductPages/cpp-id/appCustomProductPageVersions", { limit: 100 }],
+    ["get_custom_product_page_version", "cpp-version-id", "/appCustomProductPageVersions/cpp-version-id", {}],
+    ["list_custom_product_page_localizations", "cpp-version-id", "/appCustomProductPageVersions/cpp-version-id/appCustomProductPageLocalizations", { limit: 100 }]
   ])("calls %s with the expected resource route", async (toolName, id, expectedPath, expectedQuery) => {
     const client = fakeClient();
     vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
@@ -499,6 +516,46 @@ describe("manual Apple tools", () => {
     });
   });
 
+  it.each([
+    ["list_certificates", "/certificates", { filter: { certificateType: "IOS_DISTRIBUTION" } }, { limit: 100, "filter[certificateType]": "IOS_DISTRIBUTION" }],
+    ["list_devices", "/devices", { filter: { platform: "IOS", status: "ENABLED" } }, { limit: 100, "filter[platform]": "IOS", "filter[status]": "ENABLED" }],
+    ["list_profiles", "/profiles", { filter: { profileState: "ACTIVE", profileType: "IOS_APP_STORE" } }, { limit: 100, "filter[profileState]": "ACTIVE", "filter[profileType]": "IOS_APP_STORE" }]
+  ])("calls %s with filters forwarded to the Apple collection endpoint", async (toolName, expectedPath, args, expectedQuery) => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool(toolName, client, args);
+
+    expect(client.get).toHaveBeenCalledWith(expectedPath, expectedQuery);
+  });
+
+  it("lists certificates with default limit when no args are provided", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_certificates", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/certificates", { limit: 100 });
+  });
+
+  it("lists devices with default limit when no args are provided", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_devices", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/devices", { limit: 100 });
+  });
+
+  it("lists profiles with default limit when no args are provided", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("list_profiles", client, {});
+
+    expect(client.get).toHaveBeenCalledWith("/profiles", { limit: 100 });
+  });
+
   it("downloads raw report route tools with query filters", async () => {
     const client = fakeClient();
     vi.mocked(client.download).mockResolvedValueOnce({
@@ -536,6 +593,156 @@ describe("manual Apple tools", () => {
       limit: 100,
       period: "P30D",
       groupBy: "betaTesters"
+    });
+  });
+
+  it("exposes get_app_crashes in the tool list", () => {
+    const names = APPLE_TOOL_DEFINITIONS.map((tool) => tool.name);
+    expect(names).toContain("get_app_crashes");
+  });
+
+  it("fetches crash diagnostic signatures using an explicit buildId", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({
+      data: [
+        { id: "sig-1", type: "diagnosticSignatures", attributes: { signature: "EXC_BAD_ACCESS", weight: 42 } }
+      ]
+    });
+
+    const result = await callAppleTool("get_app_crashes", client, {
+      appId: "1637906029",
+      buildId: "build-abc",
+      diagnosticType: "CRASH",
+      limit: 25
+    });
+
+    expect(client.get).toHaveBeenCalledTimes(1);
+    expect(client.get).toHaveBeenCalledWith("/builds/build-abc/diagnosticSignatures", {
+      limit: 25,
+      "filter[diagnosticType]": "CRASH"
+    });
+
+    const json = parseToolJson(result) as { buildId: string; diagnosticType: string; signatures: unknown[] };
+    expect(json.buildId).toBe("build-abc");
+    expect(json.diagnosticType).toBe("CRASH");
+    expect(json.signatures).toHaveLength(1);
+    expect(json.signatures[0]).toMatchObject({ id: "sig-1", signature: "EXC_BAD_ACCESS", weight: 42 });
+  });
+
+  it("fetches the latest build automatically when buildId is omitted", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get)
+      .mockResolvedValueOnce({ data: [{ id: "build-latest", type: "builds", attributes: {} }] })
+      .mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("get_app_crashes", client, {
+      appId: "1637906029"
+    });
+
+    expect(client.get).toHaveBeenNthCalledWith(1, "/apps/1637906029/builds", { limit: 1 });
+    expect(client.get).toHaveBeenNthCalledWith(2, "/builds/build-latest/diagnosticSignatures", {
+      limit: 100,
+      "filter[diagnosticType]": "CRASH"
+    });
+  });
+
+  it("applies the platform filter when fetching the latest build", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get)
+      .mockResolvedValueOnce({ data: [{ id: "build-ios", type: "builds", attributes: {} }] })
+      .mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("get_app_crashes", client, {
+      appId: "1637906029",
+      platform: "IOS"
+    });
+
+    expect(client.get).toHaveBeenNthCalledWith(1, "/apps/1637906029/builds", {
+      limit: 1,
+      "filter[platform]": "IOS"
+    });
+  });
+
+  it("returns unavailable when no builds exist for the app", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    const result = await callAppleTool("get_app_crashes", client, {
+      appId: "1637906029"
+    });
+
+    expect(client.get).toHaveBeenCalledTimes(1);
+    const json = parseToolJson(result) as { available: boolean; relationship: string };
+    expect(json.available).toBe(false);
+    expect(json.relationship).toBe("diagnosticSignatures");
+  });
+
+  it("returns a safe unavailable response when Apple returns 404 for diagnosticSignatures", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockRejectedValueOnce(
+      new Error("App Store Connect API error (404): \"no diagnostic data available\"")
+    );
+
+    const result = await callAppleTool("get_app_crashes", client, {
+      appId: "1637906029",
+      buildId: "build-abc"
+    });
+
+    const json = parseToolJson(result) as { available: boolean; retryable: boolean; relationship: string };
+    expect(json.available).toBe(false);
+    expect(json.retryable).toBe(false);
+    expect(json.relationship).toBe("diagnosticSignatures");
+  });
+
+  it("returns a safe unavailable response when Apple returns 403 for diagnosticSignatures", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockRejectedValueOnce(
+      new Error("App Store Connect API error (403): \"Forbidden\"")
+    );
+
+    const result = await callAppleTool("get_app_crashes", client, {
+      appId: "1637906029",
+      buildId: "build-abc"
+    });
+
+    const json = parseToolJson(result) as { available: boolean; retryable: boolean };
+    expect(json.available).toBe(false);
+    expect(json.retryable).toBe(false);
+  });
+
+  it("defaults diagnosticType to CRASH when not specified", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get)
+      .mockResolvedValueOnce({ data: [{ id: "build-xyz", type: "builds", attributes: {} }] })
+      .mockResolvedValueOnce({ data: [] });
+
+    const result = await callAppleTool("get_app_crashes", client, {
+      appId: "1637906029"
+    });
+
+    const json = parseToolJson(result) as { diagnosticType: string };
+    expect(json.diagnosticType).toBe("CRASH");
+  });
+
+  it("rejects bundle IDs for get_app_crashes", async () => {
+    await expect(callAppleTool("get_app_crashes", fakeClient(), {
+      appId: "com.example.myapp"
+    })).rejects.toThrow("not a bundle ID");
+  });
+
+  it("supports HANG and DISK_WRITES diagnostic types", async () => {
+    const client = fakeClient();
+    vi.mocked(client.get).mockResolvedValueOnce({ data: [] });
+
+    await callAppleTool("get_app_crashes", client, {
+      appId: "1637906029",
+      buildId: "build-abc",
+      diagnosticType: "HANG"
+    });
+
+    expect(client.get).toHaveBeenCalledWith("/builds/build-abc/diagnosticSignatures", {
+      limit: 100,
+      "filter[diagnosticType]": "HANG"
     });
   });
 });
