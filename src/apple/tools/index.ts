@@ -2,10 +2,15 @@ import { z } from "zod";
 import type { CallToolResult, Tool } from "@modelcontextprotocol/sdk/types.js";
 import type { AppleApiClient, QueryParams } from "../client.js";
 import { resourceArray, resourceSummary, singleResource } from "../client.js";
+import { READ_ONLY_ANNOTATIONS, type AppleToolDefinition } from "./types.js";
+import {
+  appleApiRequestTool,
+  appleApiWriteRequestTool,
+  createReadResourceTools,
+  createWriteResourceTools
+} from "./resources/index.js";
 
-type AppleToolDefinition = Tool & {
-  execute: (client: AppleApiClient, args: unknown) => Promise<unknown>;
-};
+export type { AppleToolDefinition } from "./types.js";
 
 const limitSchema = z.coerce.number().int().min(1).max(200).default(100);
 const appIdSchema = z.string().trim().min(1).refine((value) => !looksLikeBundleId(value), {
@@ -186,7 +191,7 @@ const searchKeywordsSchema = z.object({
   limit: limitSchema.optional()
 }).strict();
 
-export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
+const MANUAL_TOOL_DEFINITIONS: AppleToolDefinition[] = [
   {
     name: "list_apps",
     description: "List apps in this App Store Connect account.",
@@ -929,12 +934,43 @@ export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
   })
 ];
 
+/** Names of the hand-written tools that existed before generated read tools (PRD R1.2). */
+export const MANUAL_TOOL_NAMES: readonly string[] = MANUAL_TOOL_DEFINITIONS.map((tool) => tool.name);
+
+const READ_TOOLS: AppleToolDefinition[] = [
+  ...MANUAL_TOOL_DEFINITIONS,
+  ...createReadResourceTools(new Set([...MANUAL_TOOL_NAMES, appleApiRequestTool.name])),
+  appleApiRequestTool
+].map((tool) => ({
+  ...tool,
+  kind: "read" as const,
+  annotations: { ...READ_ONLY_ANNOTATIONS, ...tool.annotations }
+}));
+
+/**
+ * Every tool this server exposes:
+ * - read: hand-written tools, generated list_* / get_* tools, the apple_api_request GET fallback (readOnlyHint);
+ * - write: generated create_* / update_* tools, action verbs, the apple_api_write_request fallback.
+ * Write tools are hidden and rejected unless writes are enabled for the account (see mcp/server.ts).
+ */
+export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
+  ...READ_TOOLS,
+  ...createWriteResourceTools(new Set([...READ_TOOLS.map((tool) => tool.name), appleApiWriteRequestTool.name])),
+  appleApiWriteRequestTool
+];
+
+const TOOLS_BY_NAME = new Map(APPLE_TOOL_DEFINITIONS.map((tool) => [tool.name, tool]));
+
+export function findAppleTool(toolName: string): AppleToolDefinition | undefined {
+  return TOOLS_BY_NAME.get(toolName);
+}
+
 export async function callAppleTool(
   toolName: string,
   client: AppleApiClient,
   args: unknown
 ): Promise<CallToolResult> {
-  const tool = APPLE_TOOL_DEFINITIONS.find((definition) => definition.name === toolName);
+  const tool = findAppleTool(toolName);
   if (!tool) {
     throw new Error(`Unknown Apple tool: ${toolName}`);
   }

@@ -83,7 +83,7 @@ jobs:
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
             docker.io/${{ secrets.DOCKERHUB_USERNAME }}/mcp-appstore-connect
           tags: |
-            type=ref,event=branch
+            type=raw,value=latest,enable={{is_default_branch}}
             type=semver,pattern={{version}}
 
       - name: Build and publish image

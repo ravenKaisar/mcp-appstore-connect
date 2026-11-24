@@ -76,12 +76,15 @@ describe("Apple API client", () => {
 });
 
 describe("manual Apple tools", () => {
-  it("does not expose write tools", () => {
-    const names = APPLE_TOOL_DEFINITIONS.map((tool) => tool.name);
+  it("marks every create/update tool as a write tool (gated, PRD X1)", () => {
+    const byName = new Map(APPLE_TOOL_DEFINITIONS.map((tool) => [tool.name, tool]));
 
-    expect(names).not.toContain("create_app_store_version");
-    expect(names).not.toContain("update_app_store_version_localization");
-    expect(names).not.toContain("add_tester_to_beta_group");
+    expect(byName.get("create_app_store_version")?.kind).toBe("write");
+    expect(byName.get("update_app_store_version_localization")?.kind).toBe("write");
+    expect(byName.get("list_apps")?.kind).toBe("read");
+    for (const tool of APPLE_TOOL_DEFINITIONS) {
+      if (/^(create|update|delete)_/.test(tool.name)) expect(tool.kind, tool.name).toBe("write");
+    }
   });
 
   it("rejects bundle IDs where app resource IDs are required", async () => {

@@ -28,6 +28,8 @@ type AppleClientOptions = {
 
 type RequestOptions = {
   query?: QueryParams;
+  method?: "GET" | "POST" | "PATCH" | "DELETE";
+  body?: unknown;
 };
 
 type JsonRequestOptions = {
@@ -43,6 +45,21 @@ export class AppleApiClient {
 
   async get(path: string, query?: QueryParams, options: JsonRequestOptions = {}): Promise<AppleJsonApiResponse> {
     return this.requestJson(path, { query, accept: options.accept === null ? null : options.accept ?? "application/json" });
+  }
+
+  /** POST a JSON:API body. Never retried: a create is not idempotent. */
+  async post(path: string, body: unknown): Promise<AppleJsonApiResponse> {
+    return this.requestJson(path, { method: "POST", body, accept: "application/json" });
+  }
+
+  /** PATCH a JSON:API body to an instance path (/{type}/{id}). */
+  async patch(path: string, body: unknown): Promise<AppleJsonApiResponse> {
+    return this.requestJson(path, { method: "PATCH", body, accept: "application/json" });
+  }
+
+  /** DELETE an instance (no body) or relationship linkage (JSON:API body). 204 No Content returns {}. */
+  async delete(path: string, body?: unknown): Promise<AppleJsonApiResponse> {
+    return this.requestJson(path, { method: "DELETE", body, accept: "application/json" });
   }
 
   async download(path: string, query?: QueryParams): Promise<{ text: string; contentType: string; byteLength: number }> {
@@ -88,12 +105,17 @@ export class AppleApiClient {
     if (options.accept !== null) {
       headers.Accept = options.accept;
     }
+    const hasBody = options.body !== undefined;
+    if (hasBody) {
+      headers["Content-Type"] = "application/json";
+    }
 
     let response: Response;
     try {
       response = await fetch(url, {
-        method: "GET",
-        headers
+        method: options.method ?? "GET",
+        headers,
+        ...(hasBody ? { body: JSON.stringify(options.body) } : {})
       });
     } catch (error) {
       throw new Error(`App Store Connect request failed: ${error instanceof Error ? error.message : "network error"}`);

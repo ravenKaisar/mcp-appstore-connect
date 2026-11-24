@@ -30,6 +30,43 @@ export function addGatewayErrorHint(error: unknown, toolName?: string): string {
     );
   }
 
+  if (message.includes("App Store Connect API error (409)") && toolName?.startsWith("delete_")) {
+    hints.push(
+      "Gateway hint: Apple refused the delete (409). The resource is probably still in use or in a state that cannot be deleted (for example, already submitted or live). Check its state with the matching get_* tool."
+    );
+  } else if (message.includes("App Store Connect API error (409)")) {
+    const updateName = toolName?.startsWith("create_") ? toolName.replace(/^create_/, "update_") : undefined;
+    hints.push(
+      `Gateway hint: Apple reported a conflict (409). The resource probably already exists or is in a state that does not allow this change. ${
+        updateName ? `If it already exists, find its id with a list_*/get_* tool and use ${updateName} instead. ` : ""
+      }Do not retry the same create.`
+    );
+  }
+
+  if (message.includes("App Store Connect API error (422)")) {
+    hints.push(
+      "Gateway hint: Apple rejected the request body (422). Check the attribute values and relationship ids against the tool's input schema; the error detail above names the invalid field. Use dryRun: true to inspect the body."
+    );
+  }
+
+  if (message.includes("App Store Connect API error (403)")) {
+    hints.push(
+      "Gateway hint: forbidden (403). This API key's role does not allow this operation (writes usually need App Manager or Admin), or the resource belongs to another team."
+    );
+  }
+
+  if (message.includes("App Store Connect API error (405)")) {
+    hints.push(
+      "Gateway hint: method not allowed (405). Apple does not support this operation on this resource; check the tool name or path."
+    );
+  }
+
+  if (message.includes("App Store Connect API error (429)")) {
+    hints.push(
+      "Gateway hint: rate limited (429). Wait before retrying; App Store Connect limits requests per hour per key."
+    );
+  }
+
   if (
     normalized.includes("resource not found") ||
     normalized.includes("not found") ||

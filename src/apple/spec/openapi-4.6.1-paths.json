@@ -1,0 +1,3084 @@
+{
+ "specVersion": "4.6.1",
+ "get": {
+  "/v1/accessibilityDeclarations/{id}": {
+   "type": "accessibilityDeclarations",
+   "kind": "single"
+  },
+  "/v1/actors": {
+   "type": "actors",
+   "kind": "list"
+  },
+  "/v1/actors/{id}": {
+   "type": "actors",
+   "kind": "single"
+  },
+  "/v1/alternativeDistributionDomains": {
+   "type": "alternativeDistributionDomains",
+   "kind": "list"
+  },
+  "/v1/alternativeDistributionDomains/{id}": {
+   "type": "alternativeDistributionDomains",
+   "kind": "single"
+  },
+  "/v1/alternativeDistributionKeys": {
+   "type": "alternativeDistributionKeys",
+   "kind": "list"
+  },
+  "/v1/alternativeDistributionKeys/{id}": {
+   "type": "alternativeDistributionKeys",
+   "kind": "single"
+  },
+  "/v1/alternativeDistributionPackageDeltas/{id}": {
+   "type": "alternativeDistributionPackageDeltas",
+   "kind": "single"
+  },
+  "/v1/alternativeDistributionPackageVariants/{id}": {
+   "type": "alternativeDistributionPackageVariants",
+   "kind": "single"
+  },
+  "/v1/alternativeDistributionPackageVersions/{id}": {
+   "type": "alternativeDistributionPackageVersions",
+   "kind": "single"
+  },
+  "/v1/alternativeDistributionPackageVersions/{id}/deltas": {
+   "type": "alternativeDistributionPackageDeltas",
+   "kind": "list"
+  },
+  "/v1/alternativeDistributionPackageVersions/{id}/relationships/deltas": {
+   "kind": "other"
+  },
+  "/v1/alternativeDistributionPackageVersions/{id}/relationships/variants": {
+   "kind": "other"
+  },
+  "/v1/alternativeDistributionPackageVersions/{id}/variants": {
+   "type": "alternativeDistributionPackageVariants",
+   "kind": "list"
+  },
+  "/v1/alternativeDistributionPackages/{id}": {
+   "type": "alternativeDistributionPackages",
+   "kind": "single"
+  },
+  "/v1/alternativeDistributionPackages/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v1/alternativeDistributionPackages/{id}/versions": {
+   "type": "alternativeDistributionPackageVersions",
+   "kind": "list"
+  },
+  "/v1/analyticsReportInstances/{id}": {
+   "type": "analyticsReportInstances",
+   "kind": "single"
+  },
+  "/v1/analyticsReportInstances/{id}/relationships/segments": {
+   "kind": "other"
+  },
+  "/v1/analyticsReportInstances/{id}/segments": {
+   "type": "analyticsReportSegments",
+   "kind": "list"
+  },
+  "/v1/analyticsReportRequests/{id}": {
+   "type": "analyticsReportRequests",
+   "kind": "single"
+  },
+  "/v1/analyticsReportRequests/{id}/relationships/reports": {
+   "kind": "other"
+  },
+  "/v1/analyticsReportRequests/{id}/reports": {
+   "type": "analyticsReports",
+   "kind": "list"
+  },
+  "/v1/analyticsReportSegments/{id}": {
+   "type": "analyticsReportSegments",
+   "kind": "single"
+  },
+  "/v1/analyticsReports/{id}": {
+   "type": "analyticsReports",
+   "kind": "single"
+  },
+  "/v1/analyticsReports/{id}/instances": {
+   "type": "analyticsReportInstances",
+   "kind": "list"
+  },
+  "/v1/analyticsReports/{id}/relationships/instances": {
+   "kind": "other"
+  },
+  "/v1/androidToIosAppMappingDetails/{id}": {
+   "type": "androidToIosAppMappingDetails",
+   "kind": "single"
+  },
+  "/v1/appAssetLibraries/{id}": {
+   "type": "appAssetLibraries",
+   "kind": "single"
+  },
+  "/v1/appAssetLibraries/{id}/images": {
+   "type": "appAssetLibraryImages",
+   "kind": "list"
+  },
+  "/v1/appAssetLibraries/{id}/relationships/images": {
+   "kind": "other"
+  },
+  "/v1/appAssetLibraries/{id}/relationships/videos": {
+   "kind": "other"
+  },
+  "/v1/appAssetLibraries/{id}/videos": {
+   "type": "appAssetLibraryVideos",
+   "kind": "list"
+  },
+  "/v1/appAssetLibraryImages/{id}": {
+   "type": "appAssetLibraryImages",
+   "kind": "single"
+  },
+  "/v1/appAssetLibraryImages/{id}/placements": {
+   "type": "appAssetLibraryPlacements",
+   "kind": "list"
+  },
+  "/v1/appAssetLibraryImages/{id}/relationships/placements": {
+   "kind": "other"
+  },
+  "/v1/appAssetLibraryPlacements/{id}": {
+   "type": "appAssetLibraryPlacements",
+   "kind": "single"
+  },
+  "/v1/appAssetLibraryRefData": {
+   "type": "appAssetLibraryRefData",
+   "kind": "list"
+  },
+  "/v1/appAssetLibraryRefData/{id}": {
+   "type": "appAssetLibraryRefData",
+   "kind": "single"
+  },
+  "/v1/appAssetLibraryVideos/{id}": {
+   "type": "appAssetLibraryVideos",
+   "kind": "single"
+  },
+  "/v1/appAssetLibraryVideos/{id}/placements": {
+   "type": "appAssetLibraryPlacements",
+   "kind": "list"
+  },
+  "/v1/appAssetLibraryVideos/{id}/relationships/placements": {
+   "kind": "other"
+  },
+  "/v1/appCategories": {
+   "type": "appCategories",
+   "kind": "list"
+  },
+  "/v1/appCategories/{id}": {
+   "type": "appCategories",
+   "kind": "single"
+  },
+  "/v1/appCategories/{id}/parent": {
+   "type": "appCategories",
+   "kind": "single"
+  },
+  "/v1/appCategories/{id}/relationships/parent": {
+   "kind": "other"
+  },
+  "/v1/appCategories/{id}/relationships/subcategories": {
+   "kind": "other"
+  },
+  "/v1/appCategories/{id}/subcategories": {
+   "type": "appCategories",
+   "kind": "list"
+  },
+  "/v1/appClipAdvancedExperienceImages/{id}": {
+   "type": "appClipAdvancedExperienceImages",
+   "kind": "single"
+  },
+  "/v1/appClipAdvancedExperiences/{id}": {
+   "type": "appClipAdvancedExperiences",
+   "kind": "single"
+  },
+  "/v1/appClipAppStoreReviewDetails/{id}": {
+   "type": "appClipAppStoreReviewDetails",
+   "kind": "single"
+  },
+  "/v1/appClipDefaultExperienceLocalizations/{id}": {
+   "type": "appClipDefaultExperienceLocalizations",
+   "kind": "single"
+  },
+  "/v1/appClipDefaultExperienceLocalizations/{id}/appClipHeaderImage": {
+   "type": "appClipHeaderImages",
+   "kind": "single"
+  },
+  "/v1/appClipDefaultExperienceLocalizations/{id}/relationships/appClipHeaderImage": {
+   "kind": "other"
+  },
+  "/v1/appClipDefaultExperiences/{id}": {
+   "type": "appClipDefaultExperiences",
+   "kind": "single"
+  },
+  "/v1/appClipDefaultExperiences/{id}/appClipAppStoreReviewDetail": {
+   "type": "appClipAppStoreReviewDetails",
+   "kind": "single"
+  },
+  "/v1/appClipDefaultExperiences/{id}/appClipDefaultExperienceLocalizations": {
+   "type": "appClipDefaultExperienceLocalizations",
+   "kind": "list"
+  },
+  "/v1/appClipDefaultExperiences/{id}/relationships/appClipAppStoreReviewDetail": {
+   "kind": "other"
+  },
+  "/v1/appClipDefaultExperiences/{id}/relationships/appClipDefaultExperienceLocalizations": {
+   "kind": "other"
+  },
+  "/v1/appClipDefaultExperiences/{id}/relationships/releaseWithAppStoreVersion": {
+   "kind": "other"
+  },
+  "/v1/appClipDefaultExperiences/{id}/releaseWithAppStoreVersion": {
+   "type": "appStoreVersions",
+   "kind": "single"
+  },
+  "/v1/appClipHeaderImages/{id}": {
+   "type": "appClipHeaderImages",
+   "kind": "single"
+  },
+  "/v1/appClips/{id}": {
+   "type": "appClips",
+   "kind": "single"
+  },
+  "/v1/appClips/{id}/appClipAdvancedExperiences": {
+   "type": "appClipAdvancedExperiences",
+   "kind": "list"
+  },
+  "/v1/appClips/{id}/appClipDefaultExperiences": {
+   "type": "appClipDefaultExperiences",
+   "kind": "list"
+  },
+  "/v1/appClips/{id}/relationships/appClipAdvancedExperiences": {
+   "kind": "other"
+  },
+  "/v1/appClips/{id}/relationships/appClipDefaultExperiences": {
+   "kind": "other"
+  },
+  "/v1/appCustomProductPageLocalizations/{id}": {
+   "type": "appCustomProductPageLocalizations",
+   "kind": "single"
+  },
+  "/v1/appCustomProductPageLocalizations/{id}/appPreviewSets": {
+   "type": "appPreviewSets",
+   "kind": "list"
+  },
+  "/v1/appCustomProductPageLocalizations/{id}/appScreenshotSets": {
+   "type": "appScreenshotSets",
+   "kind": "list"
+  },
+  "/v1/appCustomProductPageLocalizations/{id}/placements": {
+   "type": "appAssetLibraryPlacements",
+   "kind": "list"
+  },
+  "/v1/appCustomProductPageLocalizations/{id}/relationships/appPreviewSets": {
+   "kind": "other"
+  },
+  "/v1/appCustomProductPageLocalizations/{id}/relationships/appScreenshotSets": {
+   "kind": "other"
+  },
+  "/v1/appCustomProductPageLocalizations/{id}/relationships/placements": {
+   "kind": "other"
+  },
+  "/v1/appCustomProductPageLocalizations/{id}/relationships/searchKeywords": {
+   "kind": "other"
+  },
+  "/v1/appCustomProductPageLocalizations/{id}/searchKeywords": {
+   "type": "appKeywords",
+   "kind": "list"
+  },
+  "/v1/appCustomProductPageVersions/{id}": {
+   "type": "appCustomProductPageVersions",
+   "kind": "single"
+  },
+  "/v1/appCustomProductPageVersions/{id}/appCustomProductPageLocalizations": {
+   "type": "appCustomProductPageLocalizations",
+   "kind": "list"
+  },
+  "/v1/appCustomProductPageVersions/{id}/relationships/appCustomProductPageLocalizations": {
+   "kind": "other"
+  },
+  "/v1/appCustomProductPages/{id}": {
+   "type": "appCustomProductPages",
+   "kind": "single"
+  },
+  "/v1/appCustomProductPages/{id}/appCustomProductPageVersions": {
+   "type": "appCustomProductPageVersions",
+   "kind": "list"
+  },
+  "/v1/appCustomProductPages/{id}/relationships/appCustomProductPageVersions": {
+   "kind": "other"
+  },
+  "/v1/appEncryptionDeclarationDocuments/{id}": {
+   "type": "appEncryptionDeclarationDocuments",
+   "kind": "single"
+  },
+  "/v1/appEncryptionDeclarations": {
+   "type": "appEncryptionDeclarations",
+   "kind": "list"
+  },
+  "/v1/appEncryptionDeclarations/{id}": {
+   "type": "appEncryptionDeclarations",
+   "kind": "single"
+  },
+  "/v1/appEncryptionDeclarations/{id}/app": {
+   "type": "apps",
+   "kind": "single"
+  },
+  "/v1/appEncryptionDeclarations/{id}/appEncryptionDeclarationDocument": {
+   "type": "appEncryptionDeclarationDocuments",
+   "kind": "single"
+  },
+  "/v1/appEncryptionDeclarations/{id}/relationships/app": {
+   "kind": "other"
+  },
+  "/v1/appEncryptionDeclarations/{id}/relationships/appEncryptionDeclarationDocument": {
+   "kind": "other"
+  },
+  "/v1/appEventLocalizations/{id}": {
+   "type": "appEventLocalizations",
+   "kind": "single"
+  },
+  "/v1/appEventLocalizations/{id}/appEventScreenshots": {
+   "type": "appEventScreenshots",
+   "kind": "list"
+  },
+  "/v1/appEventLocalizations/{id}/appEventVideoClips": {
+   "type": "appEventVideoClips",
+   "kind": "list"
+  },
+  "/v1/appEventLocalizations/{id}/placements": {
+   "type": "appAssetLibraryPlacements",
+   "kind": "list"
+  },
+  "/v1/appEventLocalizations/{id}/relationships/appEventScreenshots": {
+   "kind": "other"
+  },
+  "/v1/appEventLocalizations/{id}/relationships/appEventVideoClips": {
+   "kind": "other"
+  },
+  "/v1/appEventLocalizations/{id}/relationships/placements": {
+   "kind": "other"
+  },
+  "/v1/appEventScreenshots/{id}": {
+   "type": "appEventScreenshots",
+   "kind": "single"
+  },
+  "/v1/appEventVideoClips/{id}": {
+   "type": "appEventVideoClips",
+   "kind": "single"
+  },
+  "/v1/appEvents/{id}": {
+   "type": "appEvents",
+   "kind": "single"
+  },
+  "/v1/appEvents/{id}/localizations": {
+   "type": "appEventLocalizations",
+   "kind": "list"
+  },
+  "/v1/appEvents/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v1/appInfoLocalizations/{id}": {
+   "type": "appInfoLocalizations",
+   "kind": "single"
+  },
+  "/v1/appInfos/{id}": {
+   "type": "appInfos",
+   "kind": "single"
+  },
+  "/v1/appInfos/{id}/ageRatingDeclaration": {
+   "type": "ageRatingDeclarations",
+   "kind": "single"
+  },
+  "/v1/appInfos/{id}/appInfoLocalizations": {
+   "type": "appInfoLocalizations",
+   "kind": "list"
+  },
+  "/v1/appInfos/{id}/primaryCategory": {
+   "type": "appCategories",
+   "kind": "single"
+  },
+  "/v1/appInfos/{id}/primarySubcategoryOne": {
+   "type": "appCategories",
+   "kind": "single"
+  },
+  "/v1/appInfos/{id}/primarySubcategoryTwo": {
+   "type": "appCategories",
+   "kind": "single"
+  },
+  "/v1/appInfos/{id}/relationships/ageRatingDeclaration": {
+   "kind": "other"
+  },
+  "/v1/appInfos/{id}/relationships/appInfoLocalizations": {
+   "kind": "other"
+  },
+  "/v1/appInfos/{id}/relationships/primaryCategory": {
+   "kind": "other"
+  },
+  "/v1/appInfos/{id}/relationships/primarySubcategoryOne": {
+   "kind": "other"
+  },
+  "/v1/appInfos/{id}/relationships/primarySubcategoryTwo": {
+   "kind": "other"
+  },
+  "/v1/appInfos/{id}/relationships/secondaryCategory": {
+   "kind": "other"
+  },
+  "/v1/appInfos/{id}/relationships/secondarySubcategoryOne": {
+   "kind": "other"
+  },
+  "/v1/appInfos/{id}/relationships/secondarySubcategoryTwo": {
+   "kind": "other"
+  },
+  "/v1/appInfos/{id}/relationships/territoryAgeRatings": {
+   "kind": "other"
+  },
+  "/v1/appInfos/{id}/secondaryCategory": {
+   "type": "appCategories",
+   "kind": "single"
+  },
+  "/v1/appInfos/{id}/secondarySubcategoryOne": {
+   "type": "appCategories",
+   "kind": "single"
+  },
+  "/v1/appInfos/{id}/secondarySubcategoryTwo": {
+   "type": "appCategories",
+   "kind": "single"
+  },
+  "/v1/appInfos/{id}/territoryAgeRatings": {
+   "type": "territoryAgeRatings",
+   "kind": "list"
+  },
+  "/v1/appPreviewSets/{id}": {
+   "type": "appPreviewSets",
+   "kind": "single"
+  },
+  "/v1/appPreviewSets/{id}/appPreviews": {
+   "type": "appPreviews",
+   "kind": "list"
+  },
+  "/v1/appPreviewSets/{id}/relationships/appPreviews": {
+   "kind": "other"
+  },
+  "/v1/appPreviews/{id}": {
+   "type": "appPreviews",
+   "kind": "single"
+  },
+  "/v1/appPriceSchedules/{id}": {
+   "type": "appPriceSchedules",
+   "kind": "single"
+  },
+  "/v1/appPriceSchedules/{id}/automaticPrices": {
+   "type": "appPrices",
+   "kind": "list"
+  },
+  "/v1/appPriceSchedules/{id}/baseTerritory": {
+   "type": "territories",
+   "kind": "single"
+  },
+  "/v1/appPriceSchedules/{id}/manualPrices": {
+   "type": "appPrices",
+   "kind": "list"
+  },
+  "/v1/appPriceSchedules/{id}/relationships/automaticPrices": {
+   "kind": "other"
+  },
+  "/v1/appPriceSchedules/{id}/relationships/baseTerritory": {
+   "kind": "other"
+  },
+  "/v1/appPriceSchedules/{id}/relationships/manualPrices": {
+   "kind": "other"
+  },
+  "/v1/appScreenshotSets/{id}": {
+   "type": "appScreenshotSets",
+   "kind": "single"
+  },
+  "/v1/appScreenshotSets/{id}/appScreenshots": {
+   "type": "appScreenshots",
+   "kind": "list"
+  },
+  "/v1/appScreenshotSets/{id}/relationships/appScreenshots": {
+   "kind": "other"
+  },
+  "/v1/appScreenshots/{id}": {
+   "type": "appScreenshots",
+   "kind": "single"
+  },
+  "/v1/appStoreReviewAttachments/{id}": {
+   "type": "appStoreReviewAttachments",
+   "kind": "single"
+  },
+  "/v1/appStoreReviewDetails/{id}": {
+   "type": "appStoreReviewDetails",
+   "kind": "single"
+  },
+  "/v1/appStoreReviewDetails/{id}/appStoreReviewAttachments": {
+   "type": "appStoreReviewAttachments",
+   "kind": "list"
+  },
+  "/v1/appStoreReviewDetails/{id}/relationships/appStoreReviewAttachments": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}": {
+   "type": "appStoreVersionExperimentTreatmentLocalizations",
+   "kind": "single"
+  },
+  "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/appPreviewSets": {
+   "type": "appPreviewSets",
+   "kind": "list"
+  },
+  "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/appScreenshotSets": {
+   "type": "appScreenshotSets",
+   "kind": "list"
+  },
+  "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/placements": {
+   "type": "appAssetLibraryPlacements",
+   "kind": "list"
+  },
+  "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/relationships/appPreviewSets": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/relationships/appScreenshotSets": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersionExperimentTreatmentLocalizations/{id}/relationships/placements": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersionExperimentTreatments/{id}": {
+   "type": "appStoreVersionExperimentTreatments",
+   "kind": "single"
+  },
+  "/v1/appStoreVersionExperimentTreatments/{id}/appStoreVersionExperimentTreatmentLocalizations": {
+   "type": "appStoreVersionExperimentTreatmentLocalizations",
+   "kind": "list"
+  },
+  "/v1/appStoreVersionExperimentTreatments/{id}/relationships/appStoreVersionExperimentTreatmentLocalizations": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersionExperiments/{id}": {
+   "type": "appStoreVersionExperiments",
+   "kind": "single"
+  },
+  "/v1/appStoreVersionExperiments/{id}/appStoreVersionExperimentTreatments": {
+   "type": "appStoreVersionExperimentTreatments",
+   "kind": "list"
+  },
+  "/v1/appStoreVersionExperiments/{id}/relationships/appStoreVersionExperimentTreatments": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersionLocalizations/{id}": {
+   "type": "appStoreVersionLocalizations",
+   "kind": "single"
+  },
+  "/v1/appStoreVersionLocalizations/{id}/appPreviewSets": {
+   "type": "appPreviewSets",
+   "kind": "list"
+  },
+  "/v1/appStoreVersionLocalizations/{id}/appScreenshotSets": {
+   "type": "appScreenshotSets",
+   "kind": "list"
+  },
+  "/v1/appStoreVersionLocalizations/{id}/placements": {
+   "type": "appAssetLibraryPlacements",
+   "kind": "list"
+  },
+  "/v1/appStoreVersionLocalizations/{id}/relationships/appPreviewSets": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersionLocalizations/{id}/relationships/appScreenshotSets": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersionLocalizations/{id}/relationships/placements": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersionLocalizations/{id}/relationships/searchKeywords": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersionLocalizations/{id}/searchKeywords": {
+   "type": "appKeywords",
+   "kind": "list"
+  },
+  "/v1/appStoreVersions/{id}": {
+   "type": "appStoreVersions",
+   "kind": "single"
+  },
+  "/v1/appStoreVersions/{id}/alternativeDistributionPackage": {
+   "type": "alternativeDistributionPackages",
+   "kind": "single"
+  },
+  "/v1/appStoreVersions/{id}/appClipDefaultExperience": {
+   "type": "appClipDefaultExperiences",
+   "kind": "single"
+  },
+  "/v1/appStoreVersions/{id}/appStoreReviewDetail": {
+   "type": "appStoreReviewDetails",
+   "kind": "single"
+  },
+  "/v1/appStoreVersions/{id}/appStoreVersionExperiments": {
+   "type": "appStoreVersionExperiments",
+   "kind": "list"
+  },
+  "/v1/appStoreVersions/{id}/appStoreVersionExperimentsV2": {
+   "type": "appStoreVersionExperiments",
+   "kind": "list"
+  },
+  "/v1/appStoreVersions/{id}/appStoreVersionLocalizations": {
+   "type": "appStoreVersionLocalizations",
+   "kind": "list"
+  },
+  "/v1/appStoreVersions/{id}/appStoreVersionPhasedRelease": {
+   "type": "appStoreVersionPhasedReleases",
+   "kind": "single"
+  },
+  "/v1/appStoreVersions/{id}/appStoreVersionSubmission": {
+   "type": "appStoreVersionSubmissions",
+   "kind": "single"
+  },
+  "/v1/appStoreVersions/{id}/build": {
+   "type": "builds",
+   "kind": "single"
+  },
+  "/v1/appStoreVersions/{id}/customerReviews": {
+   "type": "customerReviews",
+   "kind": "list"
+  },
+  "/v1/appStoreVersions/{id}/gameCenterAppVersion": {
+   "type": "gameCenterAppVersions",
+   "kind": "single"
+  },
+  "/v1/appStoreVersions/{id}/relationships/alternativeDistributionPackage": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/appClipDefaultExperience": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/appStoreReviewDetail": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/appStoreVersionExperiments": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/appStoreVersionExperimentsV2": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/appStoreVersionLocalizations": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/appStoreVersionPhasedRelease": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/appStoreVersionSubmission": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/build": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/customerReviews": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/gameCenterAppVersion": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/relationships/routingAppCoverage": {
+   "kind": "other"
+  },
+  "/v1/appStoreVersions/{id}/routingAppCoverage": {
+   "type": "routingAppCoverages",
+   "kind": "single"
+  },
+  "/v1/appTags/{id}/relationships/territories": {
+   "kind": "other"
+  },
+  "/v1/appTags/{id}/territories": {
+   "type": "territories",
+   "kind": "list"
+  },
+  "/v1/apps": {
+   "type": "apps",
+   "kind": "list"
+  },
+  "/v1/apps/{id}": {
+   "type": "apps",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/accessibilityDeclarations": {
+   "type": "accessibilityDeclarations",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/alternativeDistributionKey": {
+   "type": "alternativeDistributionKeys",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/analyticsReportRequests": {
+   "type": "analyticsReportRequests",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/androidToIosAppMappingDetails": {
+   "type": "androidToIosAppMappingDetails",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/appAvailabilityV2": {
+   "type": "appAvailabilities",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/appClips": {
+   "type": "appClips",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/appCustomProductPages": {
+   "type": "appCustomProductPages",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/appEncryptionDeclarations": {
+   "type": "appEncryptionDeclarations",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/appEvents": {
+   "type": "appEvents",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/appInfos": {
+   "type": "appInfos",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/appPricePoints": {
+   "type": "appPricePoints",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/appPriceSchedule": {
+   "type": "appPriceSchedules",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/appStoreVersionExperimentsV2": {
+   "type": "appStoreVersionExperiments",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/appStoreVersions": {
+   "type": "appStoreVersions",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/appTags": {
+   "type": "appTags",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/assetLibrary": {
+   "type": "appAssetLibraries",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/backgroundAssets": {
+   "type": "backgroundAssets",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/betaAppLocalizations": {
+   "type": "betaAppLocalizations",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/betaAppReviewDetail": {
+   "type": "betaAppReviewDetails",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/betaFeedbackCrashSubmissions": {
+   "type": "betaFeedbackCrashSubmissions",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/betaFeedbackScreenshotSubmissions": {
+   "type": "betaFeedbackScreenshotSubmissions",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/betaGroups": {
+   "type": "betaGroups",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/betaLicenseAgreement": {
+   "type": "betaLicenseAgreements",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/buildUploads": {
+   "type": "buildUploads",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/builds": {
+   "type": "builds",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/ciProduct": {
+   "type": "ciProducts",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/customerReviewSummarizations": {
+   "type": "customerReviewSummarizations",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/customerReviews": {
+   "type": "customerReviews",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/endUserLicenseAgreement": {
+   "type": "endUserLicenseAgreements",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/gameCenterDetail": {
+   "type": "gameCenterDetails",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/gameCenterEnabledVersions": {
+   "type": "gameCenterEnabledVersions",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/inAppPurchases": {
+   "type": "inAppPurchases",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/inAppPurchasesV2": {
+   "type": "inAppPurchases",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/marketplaceSearchDetail": {
+   "type": "marketplaceSearchDetails",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/metrics/betaTesterUsages": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/perfPowerMetrics": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/performanceOverviews": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/preReleaseVersions": {
+   "type": "preReleaseVersions",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/promotedPurchases": {
+   "type": "promotedPurchases",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/relationships/accessibilityDeclarations": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/alternativeDistributionKey": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/analyticsReportRequests": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/androidToIosAppMappingDetails": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appAvailabilityV2": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appClips": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appCustomProductPages": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appEncryptionDeclarations": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appEvents": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appInfos": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appPricePoints": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appPriceSchedule": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appStoreVersionExperimentsV2": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appStoreVersions": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/appTags": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/assetLibrary": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/backgroundAssets": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/betaAppLocalizations": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/betaAppReviewDetail": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/betaFeedbackCrashSubmissions": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/betaFeedbackScreenshotSubmissions": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/betaGroups": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/betaLicenseAgreement": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/buildUploads": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/builds": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/ciProduct": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/customerReviews": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/endUserLicenseAgreement": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/gameCenterDetail": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/gameCenterEnabledVersions": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/inAppPurchases": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/inAppPurchasesV2": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/marketplaceSearchDetail": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/preReleaseVersions": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/promotedPurchases": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/retentionMessages": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/reviewSubmissions": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/searchKeywords": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/subscriptionGracePeriod": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/subscriptionGroups": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/relationships/webhooks": {
+   "kind": "other"
+  },
+  "/v1/apps/{id}/retentionMessages": {
+   "type": "retentionMessages",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/reviewSubmissions": {
+   "type": "reviewSubmissions",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/searchKeywords": {
+   "type": "appKeywords",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/subscriptionGracePeriod": {
+   "type": "subscriptionGracePeriods",
+   "kind": "single"
+  },
+  "/v1/apps/{id}/subscriptionGroups": {
+   "type": "subscriptionGroups",
+   "kind": "list"
+  },
+  "/v1/apps/{id}/webhooks": {
+   "type": "webhooks",
+   "kind": "list"
+  },
+  "/v1/backgroundAssetUploadFiles/{id}": {
+   "type": "backgroundAssetUploadFiles",
+   "kind": "single"
+  },
+  "/v1/backgroundAssetVersionAppStoreReleases/{id}": {
+   "type": "backgroundAssetVersionAppStoreReleases",
+   "kind": "single"
+  },
+  "/v1/backgroundAssetVersionExternalBetaReleases/{id}": {
+   "type": "backgroundAssetVersionExternalBetaReleases",
+   "kind": "single"
+  },
+  "/v1/backgroundAssetVersionInternalBetaReleases/{id}": {
+   "type": "backgroundAssetVersionInternalBetaReleases",
+   "kind": "single"
+  },
+  "/v1/backgroundAssetVersions/{id}": {
+   "type": "backgroundAssetVersions",
+   "kind": "single"
+  },
+  "/v1/backgroundAssetVersions/{id}/backgroundAssetUploadFiles": {
+   "type": "backgroundAssetUploadFiles",
+   "kind": "list"
+  },
+  "/v1/backgroundAssetVersions/{id}/relationships/backgroundAssetUploadFiles": {
+   "kind": "other"
+  },
+  "/v1/backgroundAssets/{id}": {
+   "type": "backgroundAssets",
+   "kind": "single"
+  },
+  "/v1/backgroundAssets/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v1/backgroundAssets/{id}/versions": {
+   "type": "backgroundAssetVersions",
+   "kind": "list"
+  },
+  "/v1/betaAppClipInvocations/{id}": {
+   "type": "betaAppClipInvocations",
+   "kind": "single"
+  },
+  "/v1/betaAppLocalizations": {
+   "type": "betaAppLocalizations",
+   "kind": "list"
+  },
+  "/v1/betaAppLocalizations/{id}": {
+   "type": "betaAppLocalizations",
+   "kind": "single"
+  },
+  "/v1/betaAppLocalizations/{id}/app": {
+   "type": "apps",
+   "kind": "single"
+  },
+  "/v1/betaAppLocalizations/{id}/relationships/app": {
+   "kind": "other"
+  },
+  "/v1/betaAppReviewDetails": {
+   "type": "betaAppReviewDetails",
+   "kind": "list"
+  },
+  "/v1/betaAppReviewDetails/{id}": {
+   "type": "betaAppReviewDetails",
+   "kind": "single"
+  },
+  "/v1/betaAppReviewDetails/{id}/app": {
+   "type": "apps",
+   "kind": "single"
+  },
+  "/v1/betaAppReviewDetails/{id}/relationships/app": {
+   "kind": "other"
+  },
+  "/v1/betaAppReviewSubmissions": {
+   "type": "betaAppReviewSubmissions",
+   "kind": "list"
+  },
+  "/v1/betaAppReviewSubmissions/{id}": {
+   "type": "betaAppReviewSubmissions",
+   "kind": "single"
+  },
+  "/v1/betaAppReviewSubmissions/{id}/build": {
+   "type": "builds",
+   "kind": "single"
+  },
+  "/v1/betaAppReviewSubmissions/{id}/relationships/build": {
+   "kind": "other"
+  },
+  "/v1/betaBuildLocalizations": {
+   "type": "betaBuildLocalizations",
+   "kind": "list"
+  },
+  "/v1/betaBuildLocalizations/{id}": {
+   "type": "betaBuildLocalizations",
+   "kind": "single"
+  },
+  "/v1/betaBuildLocalizations/{id}/build": {
+   "type": "builds",
+   "kind": "single"
+  },
+  "/v1/betaBuildLocalizations/{id}/relationships/build": {
+   "kind": "other"
+  },
+  "/v1/betaCrashLogs/{id}": {
+   "type": "betaCrashLogs",
+   "kind": "single"
+  },
+  "/v1/betaFeedbackCrashSubmissions/{id}": {
+   "type": "betaFeedbackCrashSubmissions",
+   "kind": "single"
+  },
+  "/v1/betaFeedbackCrashSubmissions/{id}/crashLog": {
+   "type": "betaCrashLogs",
+   "kind": "single"
+  },
+  "/v1/betaFeedbackCrashSubmissions/{id}/relationships/crashLog": {
+   "kind": "other"
+  },
+  "/v1/betaFeedbackScreenshotSubmissions/{id}": {
+   "type": "betaFeedbackScreenshotSubmissions",
+   "kind": "single"
+  },
+  "/v1/betaGroups": {
+   "type": "betaGroups",
+   "kind": "list"
+  },
+  "/v1/betaGroups/{id}": {
+   "type": "betaGroups",
+   "kind": "single"
+  },
+  "/v1/betaGroups/{id}/app": {
+   "type": "apps",
+   "kind": "single"
+  },
+  "/v1/betaGroups/{id}/betaRecruitmentCriteria": {
+   "type": "betaRecruitmentCriteria",
+   "kind": "single"
+  },
+  "/v1/betaGroups/{id}/betaRecruitmentCriterionCompatibleBuildCheck": {
+   "type": "betaRecruitmentCriterionCompatibleBuildChecks",
+   "kind": "single"
+  },
+  "/v1/betaGroups/{id}/betaTesters": {
+   "type": "betaTesters",
+   "kind": "list"
+  },
+  "/v1/betaGroups/{id}/builds": {
+   "type": "builds",
+   "kind": "list"
+  },
+  "/v1/betaGroups/{id}/metrics/betaTesterUsages": {
+   "kind": "other"
+  },
+  "/v1/betaGroups/{id}/metrics/publicLinkUsages": {
+   "kind": "other"
+  },
+  "/v1/betaGroups/{id}/relationships/app": {
+   "kind": "other"
+  },
+  "/v1/betaGroups/{id}/relationships/betaRecruitmentCriteria": {
+   "kind": "other"
+  },
+  "/v1/betaGroups/{id}/relationships/betaRecruitmentCriterionCompatibleBuildCheck": {
+   "kind": "other"
+  },
+  "/v1/betaGroups/{id}/relationships/betaTesters": {
+   "kind": "other"
+  },
+  "/v1/betaGroups/{id}/relationships/builds": {
+   "kind": "other"
+  },
+  "/v1/betaLicenseAgreements": {
+   "type": "betaLicenseAgreements",
+   "kind": "list"
+  },
+  "/v1/betaLicenseAgreements/{id}": {
+   "type": "betaLicenseAgreements",
+   "kind": "single"
+  },
+  "/v1/betaLicenseAgreements/{id}/app": {
+   "type": "apps",
+   "kind": "single"
+  },
+  "/v1/betaLicenseAgreements/{id}/relationships/app": {
+   "kind": "other"
+  },
+  "/v1/betaRecruitmentCriterionOptions": {
+   "type": "betaRecruitmentCriterionOptions",
+   "kind": "list"
+  },
+  "/v1/betaTesters": {
+   "type": "betaTesters",
+   "kind": "list"
+  },
+  "/v1/betaTesters/{id}": {
+   "type": "betaTesters",
+   "kind": "single"
+  },
+  "/v1/betaTesters/{id}/apps": {
+   "type": "apps",
+   "kind": "list"
+  },
+  "/v1/betaTesters/{id}/betaGroups": {
+   "type": "betaGroups",
+   "kind": "list"
+  },
+  "/v1/betaTesters/{id}/builds": {
+   "type": "builds",
+   "kind": "list"
+  },
+  "/v1/betaTesters/{id}/metrics/betaTesterUsages": {
+   "kind": "other"
+  },
+  "/v1/betaTesters/{id}/relationships/apps": {
+   "kind": "other"
+  },
+  "/v1/betaTesters/{id}/relationships/betaGroups": {
+   "kind": "other"
+  },
+  "/v1/betaTesters/{id}/relationships/builds": {
+   "kind": "other"
+  },
+  "/v1/buildBetaDetails": {
+   "type": "buildBetaDetails",
+   "kind": "list"
+  },
+  "/v1/buildBetaDetails/{id}": {
+   "type": "buildBetaDetails",
+   "kind": "single"
+  },
+  "/v1/buildBetaDetails/{id}/build": {
+   "type": "builds",
+   "kind": "single"
+  },
+  "/v1/buildBetaDetails/{id}/relationships/build": {
+   "kind": "other"
+  },
+  "/v1/buildBundles/{id}/appClipDomainCacheStatus": {
+   "type": "appClipDomainStatuses",
+   "kind": "single"
+  },
+  "/v1/buildBundles/{id}/appClipDomainDebugStatus": {
+   "type": "appClipDomainStatuses",
+   "kind": "single"
+  },
+  "/v1/buildBundles/{id}/betaAppClipInvocations": {
+   "type": "betaAppClipInvocations",
+   "kind": "list"
+  },
+  "/v1/buildBundles/{id}/buildBundleFileSizes": {
+   "type": "buildBundleFileSizes",
+   "kind": "list"
+  },
+  "/v1/buildBundles/{id}/relationships/appClipDomainCacheStatus": {
+   "kind": "other"
+  },
+  "/v1/buildBundles/{id}/relationships/appClipDomainDebugStatus": {
+   "kind": "other"
+  },
+  "/v1/buildBundles/{id}/relationships/betaAppClipInvocations": {
+   "kind": "other"
+  },
+  "/v1/buildBundles/{id}/relationships/buildBundleFileSizes": {
+   "kind": "other"
+  },
+  "/v1/buildUploadFiles/{id}": {
+   "type": "buildUploadFiles",
+   "kind": "single"
+  },
+  "/v1/buildUploads/{id}": {
+   "type": "buildUploads",
+   "kind": "single"
+  },
+  "/v1/buildUploads/{id}/buildUploadFiles": {
+   "type": "buildUploadFiles",
+   "kind": "list"
+  },
+  "/v1/buildUploads/{id}/relationships/buildUploadFiles": {
+   "kind": "other"
+  },
+  "/v1/builds": {
+   "type": "builds",
+   "kind": "list"
+  },
+  "/v1/builds/{id}": {
+   "type": "builds",
+   "kind": "single"
+  },
+  "/v1/builds/{id}/app": {
+   "type": "apps",
+   "kind": "single"
+  },
+  "/v1/builds/{id}/appEncryptionDeclaration": {
+   "type": "appEncryptionDeclarations",
+   "kind": "single"
+  },
+  "/v1/builds/{id}/appStoreVersion": {
+   "type": "appStoreVersions",
+   "kind": "single"
+  },
+  "/v1/builds/{id}/betaAppReviewSubmission": {
+   "type": "betaAppReviewSubmissions",
+   "kind": "single"
+  },
+  "/v1/builds/{id}/betaBuildLocalizations": {
+   "type": "betaBuildLocalizations",
+   "kind": "list"
+  },
+  "/v1/builds/{id}/buildBetaDetail": {
+   "type": "buildBetaDetails",
+   "kind": "single"
+  },
+  "/v1/builds/{id}/diagnosticSignatures": {
+   "type": "diagnosticSignatures",
+   "kind": "list"
+  },
+  "/v1/builds/{id}/icons": {
+   "type": "buildIcons",
+   "kind": "list"
+  },
+  "/v1/builds/{id}/individualTesters": {
+   "type": "betaTesters",
+   "kind": "list"
+  },
+  "/v1/builds/{id}/metrics/betaBuildUsages": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/perfPowerMetrics": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/preReleaseVersion": {
+   "type": "preReleaseVersions",
+   "kind": "single"
+  },
+  "/v1/builds/{id}/relationships/app": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/relationships/appEncryptionDeclaration": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/relationships/appStoreVersion": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/relationships/betaAppReviewSubmission": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/relationships/betaBuildLocalizations": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/relationships/buildBetaDetail": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/relationships/diagnosticSignatures": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/relationships/icons": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/relationships/individualTesters": {
+   "kind": "other"
+  },
+  "/v1/builds/{id}/relationships/preReleaseVersion": {
+   "kind": "other"
+  },
+  "/v1/bundleIds": {
+   "type": "bundleIds",
+   "kind": "list"
+  },
+  "/v1/bundleIds/{id}": {
+   "type": "bundleIds",
+   "kind": "single"
+  },
+  "/v1/bundleIds/{id}/app": {
+   "type": "apps",
+   "kind": "single"
+  },
+  "/v1/bundleIds/{id}/bundleIdCapabilities": {
+   "type": "bundleIdCapabilities",
+   "kind": "list"
+  },
+  "/v1/bundleIds/{id}/profiles": {
+   "type": "profiles",
+   "kind": "list"
+  },
+  "/v1/bundleIds/{id}/relationships/app": {
+   "kind": "other"
+  },
+  "/v1/bundleIds/{id}/relationships/bundleIdCapabilities": {
+   "kind": "other"
+  },
+  "/v1/bundleIds/{id}/relationships/profiles": {
+   "kind": "other"
+  },
+  "/v1/certificates": {
+   "type": "certificates",
+   "kind": "list"
+  },
+  "/v1/certificates/{id}": {
+   "type": "certificates",
+   "kind": "single"
+  },
+  "/v1/certificates/{id}/passTypeId": {
+   "type": "passTypeIds",
+   "kind": "single"
+  },
+  "/v1/certificates/{id}/relationships/passTypeId": {
+   "kind": "other"
+  },
+  "/v1/ciArtifacts/{id}": {
+   "type": "ciArtifacts",
+   "kind": "single"
+  },
+  "/v1/ciBuildActions/{id}": {
+   "type": "ciBuildActions",
+   "kind": "single"
+  },
+  "/v1/ciBuildActions/{id}/artifacts": {
+   "type": "ciArtifacts",
+   "kind": "list"
+  },
+  "/v1/ciBuildActions/{id}/buildRun": {
+   "type": "ciBuildRuns",
+   "kind": "single"
+  },
+  "/v1/ciBuildActions/{id}/issues": {
+   "type": "ciIssues",
+   "kind": "list"
+  },
+  "/v1/ciBuildActions/{id}/relationships/artifacts": {
+   "kind": "other"
+  },
+  "/v1/ciBuildActions/{id}/relationships/buildRun": {
+   "kind": "other"
+  },
+  "/v1/ciBuildActions/{id}/relationships/issues": {
+   "kind": "other"
+  },
+  "/v1/ciBuildActions/{id}/relationships/testResults": {
+   "kind": "other"
+  },
+  "/v1/ciBuildActions/{id}/testResults": {
+   "type": "ciTestResults",
+   "kind": "list"
+  },
+  "/v1/ciBuildRuns/{id}": {
+   "type": "ciBuildRuns",
+   "kind": "single"
+  },
+  "/v1/ciBuildRuns/{id}/actions": {
+   "type": "ciBuildActions",
+   "kind": "list"
+  },
+  "/v1/ciBuildRuns/{id}/builds": {
+   "type": "builds",
+   "kind": "list"
+  },
+  "/v1/ciBuildRuns/{id}/relationships/actions": {
+   "kind": "other"
+  },
+  "/v1/ciBuildRuns/{id}/relationships/builds": {
+   "kind": "other"
+  },
+  "/v1/ciIssues/{id}": {
+   "type": "ciIssues",
+   "kind": "single"
+  },
+  "/v1/ciMacOsVersions": {
+   "type": "ciMacOsVersions",
+   "kind": "list"
+  },
+  "/v1/ciMacOsVersions/{id}": {
+   "type": "ciMacOsVersions",
+   "kind": "single"
+  },
+  "/v1/ciMacOsVersions/{id}/relationships/xcodeVersions": {
+   "kind": "other"
+  },
+  "/v1/ciMacOsVersions/{id}/xcodeVersions": {
+   "type": "ciXcodeVersions",
+   "kind": "list"
+  },
+  "/v1/ciProducts": {
+   "type": "ciProducts",
+   "kind": "list"
+  },
+  "/v1/ciProducts/{id}": {
+   "type": "ciProducts",
+   "kind": "single"
+  },
+  "/v1/ciProducts/{id}/additionalRepositories": {
+   "type": "scmRepositories",
+   "kind": "list"
+  },
+  "/v1/ciProducts/{id}/app": {
+   "type": "apps",
+   "kind": "single"
+  },
+  "/v1/ciProducts/{id}/buildRuns": {
+   "type": "ciBuildRuns",
+   "kind": "list"
+  },
+  "/v1/ciProducts/{id}/primaryRepositories": {
+   "type": "scmRepositories",
+   "kind": "list"
+  },
+  "/v1/ciProducts/{id}/relationships/additionalRepositories": {
+   "kind": "other"
+  },
+  "/v1/ciProducts/{id}/relationships/app": {
+   "kind": "other"
+  },
+  "/v1/ciProducts/{id}/relationships/buildRuns": {
+   "kind": "other"
+  },
+  "/v1/ciProducts/{id}/relationships/primaryRepositories": {
+   "kind": "other"
+  },
+  "/v1/ciProducts/{id}/relationships/workflows": {
+   "kind": "other"
+  },
+  "/v1/ciProducts/{id}/workflows": {
+   "type": "ciWorkflows",
+   "kind": "list"
+  },
+  "/v1/ciTestResults/{id}": {
+   "type": "ciTestResults",
+   "kind": "single"
+  },
+  "/v1/ciWorkflows/{id}": {
+   "type": "ciWorkflows",
+   "kind": "single"
+  },
+  "/v1/ciWorkflows/{id}/buildRuns": {
+   "type": "ciBuildRuns",
+   "kind": "list"
+  },
+  "/v1/ciWorkflows/{id}/relationships/buildRuns": {
+   "kind": "other"
+  },
+  "/v1/ciWorkflows/{id}/relationships/repository": {
+   "kind": "other"
+  },
+  "/v1/ciWorkflows/{id}/repository": {
+   "type": "scmRepositories",
+   "kind": "single"
+  },
+  "/v1/ciXcodeVersions": {
+   "type": "ciXcodeVersions",
+   "kind": "list"
+  },
+  "/v1/ciXcodeVersions/{id}": {
+   "type": "ciXcodeVersions",
+   "kind": "single"
+  },
+  "/v1/ciXcodeVersions/{id}/macOsVersions": {
+   "type": "ciMacOsVersions",
+   "kind": "list"
+  },
+  "/v1/ciXcodeVersions/{id}/relationships/macOsVersions": {
+   "kind": "other"
+  },
+  "/v1/customerReviewResponses/{id}": {
+   "type": "customerReviewResponses",
+   "kind": "single"
+  },
+  "/v1/customerReviews/{id}": {
+   "type": "customerReviews",
+   "kind": "single"
+  },
+  "/v1/customerReviews/{id}/relationships/response": {
+   "kind": "other"
+  },
+  "/v1/customerReviews/{id}/response": {
+   "type": "customerReviewResponses",
+   "kind": "single"
+  },
+  "/v1/devices": {
+   "type": "devices",
+   "kind": "list"
+  },
+  "/v1/devices/{id}": {
+   "type": "devices",
+   "kind": "single"
+  },
+  "/v1/diagnosticSignatures/{id}/logs": {
+   "kind": "other"
+  },
+  "/v1/endUserLicenseAgreements/{id}": {
+   "type": "endUserLicenseAgreements",
+   "kind": "single"
+  },
+  "/v1/endUserLicenseAgreements/{id}/relationships/territories": {
+   "kind": "other"
+  },
+  "/v1/endUserLicenseAgreements/{id}/territories": {
+   "type": "territories",
+   "kind": "list"
+  },
+  "/v1/financeReports": {
+   "kind": "other"
+  },
+  "/v1/gameCenterAchievementImages/{id}": {
+   "type": "gameCenterAchievementImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterAchievementLocalizations/{id}": {
+   "type": "gameCenterAchievementLocalizations",
+   "kind": "single"
+  },
+  "/v1/gameCenterAchievementLocalizations/{id}/gameCenterAchievement": {
+   "type": "gameCenterAchievements",
+   "kind": "single"
+  },
+  "/v1/gameCenterAchievementLocalizations/{id}/gameCenterAchievementImage": {
+   "type": "gameCenterAchievementImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterAchievementLocalizations/{id}/relationships/gameCenterAchievement": {
+   "kind": "other"
+  },
+  "/v1/gameCenterAchievementLocalizations/{id}/relationships/gameCenterAchievementImage": {
+   "kind": "other"
+  },
+  "/v1/gameCenterAchievementReleases/{id}": {
+   "type": "gameCenterAchievementReleases",
+   "kind": "single"
+  },
+  "/v1/gameCenterAchievements/{id}": {
+   "type": "gameCenterAchievements",
+   "kind": "single"
+  },
+  "/v1/gameCenterAchievements/{id}/groupAchievement": {
+   "type": "gameCenterAchievements",
+   "kind": "single"
+  },
+  "/v1/gameCenterAchievements/{id}/localizations": {
+   "type": "gameCenterAchievementLocalizations",
+   "kind": "list"
+  },
+  "/v1/gameCenterAchievements/{id}/relationships/groupAchievement": {
+   "kind": "other"
+  },
+  "/v1/gameCenterAchievements/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v1/gameCenterAchievements/{id}/relationships/releases": {
+   "kind": "other"
+  },
+  "/v1/gameCenterAchievements/{id}/releases": {
+   "type": "gameCenterAchievementReleases",
+   "kind": "list"
+  },
+  "/v1/gameCenterActivities/{id}": {
+   "type": "gameCenterActivities",
+   "kind": "single"
+  },
+  "/v1/gameCenterActivities/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v1/gameCenterActivities/{id}/versions": {
+   "type": "gameCenterActivityVersions",
+   "kind": "list"
+  },
+  "/v1/gameCenterActivityImages/{id}": {
+   "type": "gameCenterActivityImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterActivityLocalizations/{id}": {
+   "type": "gameCenterActivityLocalizations",
+   "kind": "single"
+  },
+  "/v1/gameCenterActivityLocalizations/{id}/image": {
+   "type": "gameCenterActivityImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterActivityLocalizations/{id}/relationships/image": {
+   "kind": "other"
+  },
+  "/v1/gameCenterActivityVersionReleases/{id}": {
+   "type": "gameCenterActivityVersionReleases",
+   "kind": "single"
+  },
+  "/v1/gameCenterActivityVersions/{id}": {
+   "type": "gameCenterActivityVersions",
+   "kind": "single"
+  },
+  "/v1/gameCenterActivityVersions/{id}/defaultImage": {
+   "type": "gameCenterActivityImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterActivityVersions/{id}/localizations": {
+   "type": "gameCenterActivityLocalizations",
+   "kind": "list"
+  },
+  "/v1/gameCenterActivityVersions/{id}/relationships/defaultImage": {
+   "kind": "other"
+  },
+  "/v1/gameCenterActivityVersions/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v1/gameCenterAppVersions/{id}": {
+   "type": "gameCenterAppVersions",
+   "kind": "single"
+  },
+  "/v1/gameCenterAppVersions/{id}/appStoreVersion": {
+   "type": "appStoreVersions",
+   "kind": "single"
+  },
+  "/v1/gameCenterAppVersions/{id}/compatibilityVersions": {
+   "type": "gameCenterAppVersions",
+   "kind": "list"
+  },
+  "/v1/gameCenterAppVersions/{id}/relationships/appStoreVersion": {
+   "kind": "other"
+  },
+  "/v1/gameCenterAppVersions/{id}/relationships/compatibilityVersions": {
+   "kind": "other"
+  },
+  "/v1/gameCenterChallengeImages/{id}": {
+   "type": "gameCenterChallengeImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterChallengeLocalizations/{id}": {
+   "type": "gameCenterChallengeLocalizations",
+   "kind": "single"
+  },
+  "/v1/gameCenterChallengeLocalizations/{id}/image": {
+   "type": "gameCenterChallengeImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterChallengeLocalizations/{id}/relationships/image": {
+   "kind": "other"
+  },
+  "/v1/gameCenterChallengeVersionReleases/{id}": {
+   "type": "gameCenterChallengeVersionReleases",
+   "kind": "single"
+  },
+  "/v1/gameCenterChallengeVersions/{id}": {
+   "type": "gameCenterChallengeVersions",
+   "kind": "single"
+  },
+  "/v1/gameCenterChallengeVersions/{id}/defaultImage": {
+   "type": "gameCenterChallengeImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterChallengeVersions/{id}/localizations": {
+   "type": "gameCenterChallengeLocalizations",
+   "kind": "list"
+  },
+  "/v1/gameCenterChallengeVersions/{id}/relationships/defaultImage": {
+   "kind": "other"
+  },
+  "/v1/gameCenterChallengeVersions/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v1/gameCenterChallenges/{id}": {
+   "type": "gameCenterChallenges",
+   "kind": "single"
+  },
+  "/v1/gameCenterChallenges/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v1/gameCenterChallenges/{id}/versions": {
+   "type": "gameCenterChallengeVersions",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}": {
+   "type": "gameCenterDetails",
+   "kind": "single"
+  },
+  "/v1/gameCenterDetails/{id}/achievementReleases": {
+   "type": "gameCenterAchievementReleases",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/activityReleases": {
+   "type": "gameCenterActivityVersionReleases",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/blockedPlayers": {
+   "type": "gameCenterDetailPlayers",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/challengeReleases": {
+   "type": "gameCenterChallengeVersionReleases",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/gameCenterAchievements": {
+   "type": "gameCenterAchievements",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/gameCenterAchievementsV2": {
+   "type": "gameCenterAchievements",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/gameCenterActivities": {
+   "type": "gameCenterActivities",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/gameCenterAppVersions": {
+   "type": "gameCenterAppVersions",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/gameCenterChallenges": {
+   "type": "gameCenterChallenges",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/gameCenterGroup": {
+   "type": "gameCenterGroups",
+   "kind": "single"
+  },
+  "/v1/gameCenterDetails/{id}/gameCenterLeaderboardSets": {
+   "type": "gameCenterLeaderboardSets",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/gameCenterLeaderboardSetsV2": {
+   "type": "gameCenterLeaderboardSets",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/gameCenterLeaderboards": {
+   "type": "gameCenterLeaderboards",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/gameCenterLeaderboardsV2": {
+   "type": "gameCenterLeaderboards",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/leaderboardReleases": {
+   "type": "gameCenterLeaderboardReleases",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/leaderboardSetReleases": {
+   "type": "gameCenterLeaderboardSetReleases",
+   "kind": "list"
+  },
+  "/v1/gameCenterDetails/{id}/metrics/classicMatchmakingRequests": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/metrics/ruleBasedMatchmakingRequests": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/achievementReleases": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/activityReleases": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/blockedPlayers": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/challengeReleases": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/gameCenterAchievements": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/gameCenterAchievementsV2": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/gameCenterActivities": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/gameCenterAppVersions": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/gameCenterChallenges": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/gameCenterGroup": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/gameCenterLeaderboardSets": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/gameCenterLeaderboardSetsV2": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/gameCenterLeaderboards": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/gameCenterLeaderboardsV2": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/leaderboardReleases": {
+   "kind": "other"
+  },
+  "/v1/gameCenterDetails/{id}/relationships/leaderboardSetReleases": {
+   "kind": "other"
+  },
+  "/v1/gameCenterEnabledVersions/{id}/compatibleVersions": {
+   "type": "gameCenterEnabledVersions",
+   "kind": "list"
+  },
+  "/v1/gameCenterEnabledVersions/{id}/relationships/compatibleVersions": {
+   "kind": "other"
+  },
+  "/v1/gameCenterGroups": {
+   "type": "gameCenterGroups",
+   "kind": "list"
+  },
+  "/v1/gameCenterGroups/{id}": {
+   "type": "gameCenterGroups",
+   "kind": "single"
+  },
+  "/v1/gameCenterGroups/{id}/gameCenterAchievements": {
+   "type": "gameCenterAchievements",
+   "kind": "list"
+  },
+  "/v1/gameCenterGroups/{id}/gameCenterAchievementsV2": {
+   "type": "gameCenterAchievements",
+   "kind": "list"
+  },
+  "/v1/gameCenterGroups/{id}/gameCenterActivities": {
+   "type": "gameCenterActivities",
+   "kind": "list"
+  },
+  "/v1/gameCenterGroups/{id}/gameCenterChallenges": {
+   "type": "gameCenterChallenges",
+   "kind": "list"
+  },
+  "/v1/gameCenterGroups/{id}/gameCenterDetails": {
+   "type": "gameCenterDetails",
+   "kind": "list"
+  },
+  "/v1/gameCenterGroups/{id}/gameCenterLeaderboardSets": {
+   "type": "gameCenterLeaderboardSets",
+   "kind": "list"
+  },
+  "/v1/gameCenterGroups/{id}/gameCenterLeaderboardSetsV2": {
+   "type": "gameCenterLeaderboardSets",
+   "kind": "list"
+  },
+  "/v1/gameCenterGroups/{id}/gameCenterLeaderboards": {
+   "type": "gameCenterLeaderboards",
+   "kind": "list"
+  },
+  "/v1/gameCenterGroups/{id}/gameCenterLeaderboardsV2": {
+   "type": "gameCenterLeaderboards",
+   "kind": "list"
+  },
+  "/v1/gameCenterGroups/{id}/relationships/gameCenterAchievements": {
+   "kind": "other"
+  },
+  "/v1/gameCenterGroups/{id}/relationships/gameCenterAchievementsV2": {
+   "kind": "other"
+  },
+  "/v1/gameCenterGroups/{id}/relationships/gameCenterActivities": {
+   "kind": "other"
+  },
+  "/v1/gameCenterGroups/{id}/relationships/gameCenterChallenges": {
+   "kind": "other"
+  },
+  "/v1/gameCenterGroups/{id}/relationships/gameCenterDetails": {
+   "kind": "other"
+  },
+  "/v1/gameCenterGroups/{id}/relationships/gameCenterLeaderboardSets": {
+   "kind": "other"
+  },
+  "/v1/gameCenterGroups/{id}/relationships/gameCenterLeaderboardSetsV2": {
+   "kind": "other"
+  },
+  "/v1/gameCenterGroups/{id}/relationships/gameCenterLeaderboards": {
+   "kind": "other"
+  },
+  "/v1/gameCenterGroups/{id}/relationships/gameCenterLeaderboardsV2": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboardImages/{id}": {
+   "type": "gameCenterLeaderboardImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardLocalizations/{id}": {
+   "type": "gameCenterLeaderboardLocalizations",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardLocalizations/{id}/gameCenterLeaderboardImage": {
+   "type": "gameCenterLeaderboardImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardLocalizations/{id}/relationships/gameCenterLeaderboardImage": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboardReleases/{id}": {
+   "type": "gameCenterLeaderboardReleases",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardSetImages/{id}": {
+   "type": "gameCenterLeaderboardSetImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardSetLocalizations/{id}": {
+   "type": "gameCenterLeaderboardSetLocalizations",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardSetLocalizations/{id}/gameCenterLeaderboardSetImage": {
+   "type": "gameCenterLeaderboardSetImages",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardSetLocalizations/{id}/relationships/gameCenterLeaderboardSetImage": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboardSetMemberLocalizations": {
+   "type": "gameCenterLeaderboardSetMemberLocalizations",
+   "kind": "list"
+  },
+  "/v1/gameCenterLeaderboardSetMemberLocalizations/{id}/gameCenterLeaderboard": {
+   "type": "gameCenterLeaderboards",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardSetMemberLocalizations/{id}/gameCenterLeaderboardSet": {
+   "type": "gameCenterLeaderboardSets",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardSetMemberLocalizations/{id}/relationships/gameCenterLeaderboard": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboardSetMemberLocalizations/{id}/relationships/gameCenterLeaderboardSet": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboardSetReleases/{id}": {
+   "type": "gameCenterLeaderboardSetReleases",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardSets/{id}": {
+   "type": "gameCenterLeaderboardSets",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardSets/{id}/gameCenterLeaderboards": {
+   "type": "gameCenterLeaderboards",
+   "kind": "list"
+  },
+  "/v1/gameCenterLeaderboardSets/{id}/groupLeaderboardSet": {
+   "type": "gameCenterLeaderboardSets",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboardSets/{id}/localizations": {
+   "type": "gameCenterLeaderboardSetLocalizations",
+   "kind": "list"
+  },
+  "/v1/gameCenterLeaderboardSets/{id}/relationships/gameCenterLeaderboards": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboardSets/{id}/relationships/groupLeaderboardSet": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboardSets/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboardSets/{id}/relationships/releases": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboardSets/{id}/releases": {
+   "type": "gameCenterLeaderboardSetReleases",
+   "kind": "list"
+  },
+  "/v1/gameCenterLeaderboards/{id}": {
+   "type": "gameCenterLeaderboards",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboards/{id}/groupLeaderboard": {
+   "type": "gameCenterLeaderboards",
+   "kind": "single"
+  },
+  "/v1/gameCenterLeaderboards/{id}/localizations": {
+   "type": "gameCenterLeaderboardLocalizations",
+   "kind": "list"
+  },
+  "/v1/gameCenterLeaderboards/{id}/relationships/groupLeaderboard": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboards/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboards/{id}/relationships/releases": {
+   "kind": "other"
+  },
+  "/v1/gameCenterLeaderboards/{id}/releases": {
+   "type": "gameCenterLeaderboardReleases",
+   "kind": "list"
+  },
+  "/v1/gameCenterMatchmakingQueues": {
+   "type": "gameCenterMatchmakingQueues",
+   "kind": "list"
+  },
+  "/v1/gameCenterMatchmakingQueues/{id}": {
+   "type": "gameCenterMatchmakingQueues",
+   "kind": "single"
+  },
+  "/v1/gameCenterMatchmakingQueues/{id}/metrics/experimentMatchmakingQueueSizes": {
+   "kind": "other"
+  },
+  "/v1/gameCenterMatchmakingQueues/{id}/metrics/experimentMatchmakingRequests": {
+   "kind": "other"
+  },
+  "/v1/gameCenterMatchmakingQueues/{id}/metrics/matchmakingQueueSizes": {
+   "kind": "other"
+  },
+  "/v1/gameCenterMatchmakingQueues/{id}/metrics/matchmakingRequests": {
+   "kind": "other"
+  },
+  "/v1/gameCenterMatchmakingQueues/{id}/metrics/matchmakingSessions": {
+   "kind": "other"
+  },
+  "/v1/gameCenterMatchmakingRuleSets": {
+   "type": "gameCenterMatchmakingRuleSets",
+   "kind": "list"
+  },
+  "/v1/gameCenterMatchmakingRuleSets/{id}": {
+   "type": "gameCenterMatchmakingRuleSets",
+   "kind": "single"
+  },
+  "/v1/gameCenterMatchmakingRuleSets/{id}/matchmakingQueues": {
+   "type": "gameCenterMatchmakingQueues",
+   "kind": "list"
+  },
+  "/v1/gameCenterMatchmakingRuleSets/{id}/relationships/matchmakingQueues": {
+   "kind": "other"
+  },
+  "/v1/gameCenterMatchmakingRuleSets/{id}/relationships/rules": {
+   "kind": "other"
+  },
+  "/v1/gameCenterMatchmakingRuleSets/{id}/relationships/teams": {
+   "kind": "other"
+  },
+  "/v1/gameCenterMatchmakingRuleSets/{id}/rules": {
+   "type": "gameCenterMatchmakingRules",
+   "kind": "list"
+  },
+  "/v1/gameCenterMatchmakingRuleSets/{id}/teams": {
+   "type": "gameCenterMatchmakingTeams",
+   "kind": "list"
+  },
+  "/v1/gameCenterMatchmakingRules/{id}/metrics/matchmakingBooleanRuleResults": {
+   "kind": "other"
+  },
+  "/v1/gameCenterMatchmakingRules/{id}/metrics/matchmakingNumberRuleResults": {
+   "kind": "other"
+  },
+  "/v1/gameCenterMatchmakingRules/{id}/metrics/matchmakingRuleErrors": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchaseAppStoreReviewScreenshots/{id}": {
+   "type": "inAppPurchaseAppStoreReviewScreenshots",
+   "kind": "single"
+  },
+  "/v1/inAppPurchaseAvailabilities/{id}": {
+   "type": "inAppPurchaseAvailabilities",
+   "kind": "single"
+  },
+  "/v1/inAppPurchaseAvailabilities/{id}/availableTerritories": {
+   "type": "territories",
+   "kind": "list"
+  },
+  "/v1/inAppPurchaseAvailabilities/{id}/relationships/availableTerritories": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchaseContents/{id}": {
+   "type": "inAppPurchaseContents",
+   "kind": "single"
+  },
+  "/v1/inAppPurchaseImages/{id}": {
+   "type": "inAppPurchaseImages",
+   "kind": "single"
+  },
+  "/v1/inAppPurchaseLocalizations/{id}": {
+   "type": "inAppPurchaseLocalizations",
+   "kind": "single"
+  },
+  "/v1/inAppPurchaseOfferCodeCustomCodes/{id}": {
+   "type": "inAppPurchaseOfferCodeCustomCodes",
+   "kind": "single"
+  },
+  "/v1/inAppPurchaseOfferCodeOneTimeUseCodes/{id}": {
+   "type": "inAppPurchaseOfferCodeOneTimeUseCodes",
+   "kind": "single"
+  },
+  "/v1/inAppPurchaseOfferCodeOneTimeUseCodes/{id}/values": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchaseOfferCodes/{id}": {
+   "type": "inAppPurchaseOfferCodes",
+   "kind": "single"
+  },
+  "/v1/inAppPurchaseOfferCodes/{id}/customCodes": {
+   "type": "inAppPurchaseOfferCodeCustomCodes",
+   "kind": "list"
+  },
+  "/v1/inAppPurchaseOfferCodes/{id}/oneTimeUseCodes": {
+   "type": "inAppPurchaseOfferCodeOneTimeUseCodes",
+   "kind": "list"
+  },
+  "/v1/inAppPurchaseOfferCodes/{id}/prices": {
+   "type": "inAppPurchaseOfferPrices",
+   "kind": "list"
+  },
+  "/v1/inAppPurchaseOfferCodes/{id}/relationships/customCodes": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchaseOfferCodes/{id}/relationships/oneTimeUseCodes": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchaseOfferCodes/{id}/relationships/prices": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchasePricePoints/{id}/equalizations": {
+   "type": "inAppPurchasePricePoints",
+   "kind": "list"
+  },
+  "/v1/inAppPurchasePricePoints/{id}/relationships/equalizations": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchasePriceSchedules/{id}": {
+   "type": "inAppPurchasePriceSchedules",
+   "kind": "single"
+  },
+  "/v1/inAppPurchasePriceSchedules/{id}/automaticPrices": {
+   "type": "inAppPurchasePrices",
+   "kind": "list"
+  },
+  "/v1/inAppPurchasePriceSchedules/{id}/baseTerritory": {
+   "type": "territories",
+   "kind": "single"
+  },
+  "/v1/inAppPurchasePriceSchedules/{id}/manualPrices": {
+   "type": "inAppPurchasePrices",
+   "kind": "list"
+  },
+  "/v1/inAppPurchasePriceSchedules/{id}/relationships/automaticPrices": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchasePriceSchedules/{id}/relationships/baseTerritory": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchasePriceSchedules/{id}/relationships/manualPrices": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchaseVersions/{id}": {
+   "type": "inAppPurchaseVersions",
+   "kind": "single"
+  },
+  "/v1/inAppPurchaseVersions/{id}/image": {
+   "type": "inAppPurchaseImages",
+   "kind": "single"
+  },
+  "/v1/inAppPurchaseVersions/{id}/images": {
+   "type": "inAppPurchaseImages",
+   "kind": "list"
+  },
+  "/v1/inAppPurchaseVersions/{id}/localizations": {
+   "type": "inAppPurchaseLocalizations",
+   "kind": "list"
+  },
+  "/v1/inAppPurchaseVersions/{id}/relationships/image": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchaseVersions/{id}/relationships/images": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchaseVersions/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v1/inAppPurchases/{id}": {
+   "type": "inAppPurchases",
+   "kind": "single"
+  },
+  "/v1/marketplaceWebhooks": {
+   "type": "marketplaceWebhooks",
+   "kind": "list"
+  },
+  "/v1/merchantIds": {
+   "type": "merchantIds",
+   "kind": "list"
+  },
+  "/v1/merchantIds/{id}": {
+   "type": "merchantIds",
+   "kind": "single"
+  },
+  "/v1/merchantIds/{id}/certificates": {
+   "type": "certificates",
+   "kind": "list"
+  },
+  "/v1/merchantIds/{id}/relationships/certificates": {
+   "kind": "other"
+  },
+  "/v1/nominations": {
+   "type": "nominations",
+   "kind": "list"
+  },
+  "/v1/nominations/{id}": {
+   "type": "nominations",
+   "kind": "single"
+  },
+  "/v1/passTypeIds": {
+   "type": "passTypeIds",
+   "kind": "list"
+  },
+  "/v1/passTypeIds/{id}": {
+   "type": "passTypeIds",
+   "kind": "single"
+  },
+  "/v1/passTypeIds/{id}/certificates": {
+   "type": "certificates",
+   "kind": "list"
+  },
+  "/v1/passTypeIds/{id}/relationships/certificates": {
+   "kind": "other"
+  },
+  "/v1/preReleaseVersions": {
+   "type": "preReleaseVersions",
+   "kind": "list"
+  },
+  "/v1/preReleaseVersions/{id}": {
+   "type": "preReleaseVersions",
+   "kind": "single"
+  },
+  "/v1/preReleaseVersions/{id}/app": {
+   "type": "apps",
+   "kind": "single"
+  },
+  "/v1/preReleaseVersions/{id}/builds": {
+   "type": "builds",
+   "kind": "list"
+  },
+  "/v1/preReleaseVersions/{id}/relationships/app": {
+   "kind": "other"
+  },
+  "/v1/preReleaseVersions/{id}/relationships/builds": {
+   "kind": "other"
+  },
+  "/v1/profiles": {
+   "type": "profiles",
+   "kind": "list"
+  },
+  "/v1/profiles/{id}": {
+   "type": "profiles",
+   "kind": "single"
+  },
+  "/v1/profiles/{id}/bundleId": {
+   "type": "bundleIds",
+   "kind": "single"
+  },
+  "/v1/profiles/{id}/certificates": {
+   "type": "certificates",
+   "kind": "list"
+  },
+  "/v1/profiles/{id}/devices": {
+   "type": "devices",
+   "kind": "list"
+  },
+  "/v1/profiles/{id}/relationships/bundleId": {
+   "kind": "other"
+  },
+  "/v1/profiles/{id}/relationships/certificates": {
+   "kind": "other"
+  },
+  "/v1/profiles/{id}/relationships/devices": {
+   "kind": "other"
+  },
+  "/v1/promotedPurchases/{id}": {
+   "type": "promotedPurchases",
+   "kind": "single"
+  },
+  "/v1/retentionMessageLocalizations/{id}": {
+   "type": "retentionMessageLocalizations",
+   "kind": "single"
+  },
+  "/v1/retentionMessageVersions/{id}": {
+   "type": "retentionMessageVersions",
+   "kind": "single"
+  },
+  "/v1/retentionMessageVersions/{id}/localizations": {
+   "type": "retentionMessageLocalizations",
+   "kind": "list"
+  },
+  "/v1/retentionMessageVersions/{id}/placement": {
+   "type": "appAssetLibraryPlacements",
+   "kind": "single"
+  },
+  "/v1/retentionMessageVersions/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v1/retentionMessageVersions/{id}/relationships/placement": {
+   "kind": "other"
+  },
+  "/v1/retentionMessages/{id}": {
+   "type": "retentionMessages",
+   "kind": "single"
+  },
+  "/v1/retentionMessages/{id}/relationships/subscriptions": {
+   "kind": "other"
+  },
+  "/v1/retentionMessages/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v1/retentionMessages/{id}/subscriptions": {
+   "type": "subscriptions",
+   "kind": "list"
+  },
+  "/v1/retentionMessages/{id}/versions": {
+   "type": "retentionMessageVersions",
+   "kind": "list"
+  },
+  "/v1/retentionOffers/{id}": {
+   "type": "retentionOffers",
+   "kind": "single"
+  },
+  "/v1/retentionOffers/{id}/prices": {
+   "type": "retentionOfferPrices",
+   "kind": "list"
+  },
+  "/v1/retentionOffers/{id}/relationships/prices": {
+   "kind": "other"
+  },
+  "/v1/reviewSubmissions": {
+   "type": "reviewSubmissions",
+   "kind": "list"
+  },
+  "/v1/reviewSubmissions/{id}": {
+   "type": "reviewSubmissions",
+   "kind": "single"
+  },
+  "/v1/reviewSubmissions/{id}/items": {
+   "type": "reviewSubmissionItems",
+   "kind": "list"
+  },
+  "/v1/reviewSubmissions/{id}/relationships/items": {
+   "kind": "other"
+  },
+  "/v1/routingAppCoverages/{id}": {
+   "type": "routingAppCoverages",
+   "kind": "single"
+  },
+  "/v1/salesReports": {
+   "kind": "other"
+  },
+  "/v1/scmGitReferences/{id}": {
+   "type": "scmGitReferences",
+   "kind": "single"
+  },
+  "/v1/scmProviders": {
+   "type": "scmProviders",
+   "kind": "list"
+  },
+  "/v1/scmProviders/{id}": {
+   "type": "scmProviders",
+   "kind": "single"
+  },
+  "/v1/scmProviders/{id}/relationships/repositories": {
+   "kind": "other"
+  },
+  "/v1/scmProviders/{id}/repositories": {
+   "type": "scmRepositories",
+   "kind": "list"
+  },
+  "/v1/scmPullRequests/{id}": {
+   "type": "scmPullRequests",
+   "kind": "single"
+  },
+  "/v1/scmRepositories": {
+   "type": "scmRepositories",
+   "kind": "list"
+  },
+  "/v1/scmRepositories/{id}": {
+   "type": "scmRepositories",
+   "kind": "single"
+  },
+  "/v1/scmRepositories/{id}/gitReferences": {
+   "type": "scmGitReferences",
+   "kind": "list"
+  },
+  "/v1/scmRepositories/{id}/pullRequests": {
+   "type": "scmPullRequests",
+   "kind": "list"
+  },
+  "/v1/scmRepositories/{id}/relationships/gitReferences": {
+   "kind": "other"
+  },
+  "/v1/scmRepositories/{id}/relationships/pullRequests": {
+   "kind": "other"
+  },
+  "/v1/subscriptionAppStoreReviewScreenshots/{id}": {
+   "type": "subscriptionAppStoreReviewScreenshots",
+   "kind": "single"
+  },
+  "/v1/subscriptionAvailabilities/{id}": {
+   "type": "subscriptionAvailabilities",
+   "kind": "single"
+  },
+  "/v1/subscriptionAvailabilities/{id}/availableTerritories": {
+   "type": "territories",
+   "kind": "list"
+  },
+  "/v1/subscriptionAvailabilities/{id}/relationships/availableTerritories": {
+   "kind": "other"
+  },
+  "/v1/subscriptionGracePeriods/{id}": {
+   "type": "subscriptionGracePeriods",
+   "kind": "single"
+  },
+  "/v1/subscriptionGroupLocalizations/{id}": {
+   "type": "subscriptionGroupLocalizations",
+   "kind": "single"
+  },
+  "/v1/subscriptionGroupVersions/{id}": {
+   "type": "subscriptionGroupVersions",
+   "kind": "single"
+  },
+  "/v1/subscriptionGroupVersions/{id}/localizations": {
+   "type": "subscriptionGroupLocalizations",
+   "kind": "list"
+  },
+  "/v1/subscriptionGroupVersions/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v1/subscriptionGroups/{id}": {
+   "type": "subscriptionGroups",
+   "kind": "single"
+  },
+  "/v1/subscriptionGroups/{id}/relationships/subscriptionGroupLocalizations": {
+   "kind": "other"
+  },
+  "/v1/subscriptionGroups/{id}/relationships/subscriptions": {
+   "kind": "other"
+  },
+  "/v1/subscriptionGroups/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v1/subscriptionGroups/{id}/subscriptionGroupLocalizations": {
+   "type": "subscriptionGroupLocalizations",
+   "kind": "list"
+  },
+  "/v1/subscriptionGroups/{id}/subscriptions": {
+   "type": "subscriptions",
+   "kind": "list"
+  },
+  "/v1/subscriptionGroups/{id}/versions": {
+   "type": "subscriptionGroupVersions",
+   "kind": "list"
+  },
+  "/v1/subscriptionImages/{id}": {
+   "type": "subscriptionImages",
+   "kind": "single"
+  },
+  "/v1/subscriptionLocalizations/{id}": {
+   "type": "subscriptionLocalizations",
+   "kind": "single"
+  },
+  "/v1/subscriptionOfferCodeCustomCodes/{id}": {
+   "type": "subscriptionOfferCodeCustomCodes",
+   "kind": "single"
+  },
+  "/v1/subscriptionOfferCodeOneTimeUseCodes/{id}": {
+   "type": "subscriptionOfferCodeOneTimeUseCodes",
+   "kind": "single"
+  },
+  "/v1/subscriptionOfferCodeOneTimeUseCodes/{id}/values": {
+   "kind": "other"
+  },
+  "/v1/subscriptionOfferCodes/{id}": {
+   "type": "subscriptionOfferCodes",
+   "kind": "single"
+  },
+  "/v1/subscriptionOfferCodes/{id}/customCodes": {
+   "type": "subscriptionOfferCodeCustomCodes",
+   "kind": "list"
+  },
+  "/v1/subscriptionOfferCodes/{id}/oneTimeUseCodes": {
+   "type": "subscriptionOfferCodeOneTimeUseCodes",
+   "kind": "list"
+  },
+  "/v1/subscriptionOfferCodes/{id}/prices": {
+   "type": "subscriptionOfferCodePrices",
+   "kind": "list"
+  },
+  "/v1/subscriptionOfferCodes/{id}/relationships/customCodes": {
+   "kind": "other"
+  },
+  "/v1/subscriptionOfferCodes/{id}/relationships/oneTimeUseCodes": {
+   "kind": "other"
+  },
+  "/v1/subscriptionOfferCodes/{id}/relationships/prices": {
+   "kind": "other"
+  },
+  "/v1/subscriptionPlanAvailabilities/{id}": {
+   "type": "subscriptionPlanAvailabilities",
+   "kind": "single"
+  },
+  "/v1/subscriptionPlanAvailabilities/{id}/availableTerritories": {
+   "type": "territories",
+   "kind": "list"
+  },
+  "/v1/subscriptionPlanAvailabilities/{id}/relationships/availableTerritories": {
+   "kind": "other"
+  },
+  "/v1/subscriptionPricePoints/{id}": {
+   "type": "subscriptionPricePoints",
+   "kind": "single"
+  },
+  "/v1/subscriptionPricePoints/{id}/adjustedEqualizations": {
+   "type": "subscriptionPricePoints",
+   "kind": "list"
+  },
+  "/v1/subscriptionPricePoints/{id}/equalizations": {
+   "type": "subscriptionPricePoints",
+   "kind": "list"
+  },
+  "/v1/subscriptionPricePoints/{id}/relationships/equalizations": {
+   "kind": "other"
+  },
+  "/v1/subscriptionPriceTiers": {
+   "type": "subscriptionPriceTiers",
+   "kind": "list"
+  },
+  "/v1/subscriptionPrices/{id}/additionalPriceTiers": {
+   "type": "subscriptionPriceTiers",
+   "kind": "list"
+  },
+  "/v1/subscriptionPrices/{id}/relationships/additionalPriceTiers": {
+   "kind": "other"
+  },
+  "/v1/subscriptionPromotionalOffers/{id}": {
+   "type": "subscriptionPromotionalOffers",
+   "kind": "single"
+  },
+  "/v1/subscriptionPromotionalOffers/{id}/prices": {
+   "type": "subscriptionPromotionalOfferPrices",
+   "kind": "list"
+  },
+  "/v1/subscriptionPromotionalOffers/{id}/relationships/prices": {
+   "kind": "other"
+  },
+  "/v1/subscriptionVersions/{id}": {
+   "type": "subscriptionVersions",
+   "kind": "single"
+  },
+  "/v1/subscriptionVersions/{id}/image": {
+   "type": "subscriptionImages",
+   "kind": "single"
+  },
+  "/v1/subscriptionVersions/{id}/images": {
+   "type": "subscriptionImages",
+   "kind": "list"
+  },
+  "/v1/subscriptionVersions/{id}/localizations": {
+   "type": "subscriptionLocalizations",
+   "kind": "list"
+  },
+  "/v1/subscriptionVersions/{id}/relationships/image": {
+   "kind": "other"
+  },
+  "/v1/subscriptionVersions/{id}/relationships/images": {
+   "kind": "other"
+  },
+  "/v1/subscriptionVersions/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}": {
+   "type": "subscriptions",
+   "kind": "single"
+  },
+  "/v1/subscriptions/{id}/appStoreReviewScreenshot": {
+   "type": "subscriptionAppStoreReviewScreenshots",
+   "kind": "single"
+  },
+  "/v1/subscriptions/{id}/images": {
+   "type": "subscriptionImages",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/introductoryOffers": {
+   "type": "subscriptionIntroductoryOffers",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/offerCodes": {
+   "type": "subscriptionOfferCodes",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/planAvailabilities": {
+   "type": "subscriptionPlanAvailabilities",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/pricePoints": {
+   "type": "subscriptionPricePoints",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/prices": {
+   "type": "subscriptionPrices",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/promotedPurchase": {
+   "type": "promotedPurchases",
+   "kind": "single"
+  },
+  "/v1/subscriptions/{id}/promotionalOffers": {
+   "type": "subscriptionPromotionalOffers",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/relationships/appStoreReviewScreenshot": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/images": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/introductoryOffers": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/offerCodes": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/planAvailabilities": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/pricePoints": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/prices": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/promotedPurchase": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/promotionalOffers": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/retentionMessage": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/retentionMessageOffers": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/retentionOffers": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/subscriptionAvailability": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/subscriptionLocalizations": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/relationships/winBackOffers": {
+   "kind": "other"
+  },
+  "/v1/subscriptions/{id}/retentionMessage": {
+   "type": "retentionMessages",
+   "kind": "single"
+  },
+  "/v1/subscriptions/{id}/retentionMessageOffers": {
+   "type": "retentionOffers",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/retentionOffers": {
+   "type": "retentionOffers",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/subscriptionAvailability": {
+   "type": "subscriptionAvailabilities",
+   "kind": "single"
+  },
+  "/v1/subscriptions/{id}/subscriptionLocalizations": {
+   "type": "subscriptionLocalizations",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/versions": {
+   "type": "subscriptionVersions",
+   "kind": "list"
+  },
+  "/v1/subscriptions/{id}/winBackOffers": {
+   "type": "winBackOffers",
+   "kind": "list"
+  },
+  "/v1/territories": {
+   "type": "territories",
+   "kind": "list"
+  },
+  "/v1/userInvitations": {
+   "type": "userInvitations",
+   "kind": "list"
+  },
+  "/v1/userInvitations/{id}": {
+   "type": "userInvitations",
+   "kind": "single"
+  },
+  "/v1/userInvitations/{id}/relationships/visibleApps": {
+   "kind": "other"
+  },
+  "/v1/userInvitations/{id}/visibleApps": {
+   "type": "apps",
+   "kind": "list"
+  },
+  "/v1/users": {
+   "type": "users",
+   "kind": "list"
+  },
+  "/v1/users/{id}": {
+   "type": "users",
+   "kind": "single"
+  },
+  "/v1/users/{id}/relationships/visibleApps": {
+   "kind": "other"
+  },
+  "/v1/users/{id}/visibleApps": {
+   "type": "apps",
+   "kind": "list"
+  },
+  "/v1/webhooks/{id}": {
+   "type": "webhooks",
+   "kind": "single"
+  },
+  "/v1/webhooks/{id}/deliveries": {
+   "type": "webhookDeliveries",
+   "kind": "list"
+  },
+  "/v1/webhooks/{id}/relationships/deliveries": {
+   "kind": "other"
+  },
+  "/v1/winBackOffers/{id}": {
+   "type": "winBackOffers",
+   "kind": "single"
+  },
+  "/v1/winBackOffers/{id}/prices": {
+   "type": "winBackOfferPrices",
+   "kind": "list"
+  },
+  "/v1/winBackOffers/{id}/relationships/prices": {
+   "kind": "other"
+  },
+  "/v2/appAvailabilities/{id}": {
+   "type": "appAvailabilities",
+   "kind": "single"
+  },
+  "/v2/appAvailabilities/{id}/relationships/territoryAvailabilities": {
+   "kind": "other"
+  },
+  "/v2/appAvailabilities/{id}/territoryAvailabilities": {
+   "type": "territoryAvailabilities",
+   "kind": "list"
+  },
+  "/v2/appStoreVersionExperiments/{id}": {
+   "type": "appStoreVersionExperiments",
+   "kind": "single"
+  },
+  "/v2/appStoreVersionExperiments/{id}/appStoreVersionExperimentTreatments": {
+   "type": "appStoreVersionExperimentTreatments",
+   "kind": "list"
+  },
+  "/v2/appStoreVersionExperiments/{id}/relationships/appStoreVersionExperimentTreatments": {
+   "kind": "other"
+  },
+  "/v2/gameCenterAchievementImages/{id}": {
+   "type": "gameCenterAchievementImages",
+   "kind": "single"
+  },
+  "/v2/gameCenterAchievementLocalizations/{id}": {
+   "type": "gameCenterAchievementLocalizations",
+   "kind": "single"
+  },
+  "/v2/gameCenterAchievementLocalizations/{id}/image": {
+   "type": "gameCenterAchievementImages",
+   "kind": "single"
+  },
+  "/v2/gameCenterAchievementLocalizations/{id}/relationships/image": {
+   "kind": "other"
+  },
+  "/v2/gameCenterAchievementVersions/{id}": {
+   "type": "gameCenterAchievementVersions",
+   "kind": "single"
+  },
+  "/v2/gameCenterAchievementVersions/{id}/localizations": {
+   "type": "gameCenterAchievementLocalizations",
+   "kind": "list"
+  },
+  "/v2/gameCenterAchievementVersions/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v2/gameCenterAchievements/{id}": {
+   "type": "gameCenterAchievements",
+   "kind": "single"
+  },
+  "/v2/gameCenterAchievements/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v2/gameCenterAchievements/{id}/versions": {
+   "type": "gameCenterAchievementVersions",
+   "kind": "list"
+  },
+  "/v2/gameCenterLeaderboardImages/{id}": {
+   "type": "gameCenterLeaderboardImages",
+   "kind": "single"
+  },
+  "/v2/gameCenterLeaderboardLocalizations/{id}": {
+   "type": "gameCenterLeaderboardLocalizations",
+   "kind": "single"
+  },
+  "/v2/gameCenterLeaderboardLocalizations/{id}/image": {
+   "type": "gameCenterLeaderboardImages",
+   "kind": "single"
+  },
+  "/v2/gameCenterLeaderboardLocalizations/{id}/relationships/image": {
+   "kind": "other"
+  },
+  "/v2/gameCenterLeaderboardSetImages/{id}": {
+   "type": "gameCenterLeaderboardSetImages",
+   "kind": "single"
+  },
+  "/v2/gameCenterLeaderboardSetLocalizations/{id}": {
+   "type": "gameCenterLeaderboardSetLocalizations",
+   "kind": "single"
+  },
+  "/v2/gameCenterLeaderboardSetLocalizations/{id}/image": {
+   "type": "gameCenterLeaderboardSetImages",
+   "kind": "single"
+  },
+  "/v2/gameCenterLeaderboardSetLocalizations/{id}/relationships/image": {
+   "kind": "other"
+  },
+  "/v2/gameCenterLeaderboardSetVersions/{id}": {
+   "type": "gameCenterLeaderboardSetVersions",
+   "kind": "single"
+  },
+  "/v2/gameCenterLeaderboardSetVersions/{id}/localizations": {
+   "type": "gameCenterLeaderboardSetLocalizations",
+   "kind": "list"
+  },
+  "/v2/gameCenterLeaderboardSetVersions/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v2/gameCenterLeaderboardSets/{id}": {
+   "type": "gameCenterLeaderboardSets",
+   "kind": "single"
+  },
+  "/v2/gameCenterLeaderboardSets/{id}/gameCenterLeaderboards": {
+   "type": "gameCenterLeaderboards",
+   "kind": "list"
+  },
+  "/v2/gameCenterLeaderboardSets/{id}/relationships/gameCenterLeaderboards": {
+   "kind": "other"
+  },
+  "/v2/gameCenterLeaderboardSets/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v2/gameCenterLeaderboardSets/{id}/versions": {
+   "type": "gameCenterLeaderboardSetVersions",
+   "kind": "list"
+  },
+  "/v2/gameCenterLeaderboardVersions/{id}": {
+   "type": "gameCenterLeaderboardVersions",
+   "kind": "single"
+  },
+  "/v2/gameCenterLeaderboardVersions/{id}/localizations": {
+   "type": "gameCenterLeaderboardLocalizations",
+   "kind": "list"
+  },
+  "/v2/gameCenterLeaderboardVersions/{id}/relationships/localizations": {
+   "kind": "other"
+  },
+  "/v2/gameCenterLeaderboards/{id}": {
+   "type": "gameCenterLeaderboards",
+   "kind": "single"
+  },
+  "/v2/gameCenterLeaderboards/{id}/gameCenterScoreModerations": {
+   "type": "gameCenterScoreModerations",
+   "kind": "list"
+  },
+  "/v2/gameCenterLeaderboards/{id}/relationships/gameCenterScoreModerations": {
+   "kind": "other"
+  },
+  "/v2/gameCenterLeaderboards/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v2/gameCenterLeaderboards/{id}/versions": {
+   "type": "gameCenterLeaderboardVersions",
+   "kind": "list"
+  },
+  "/v2/inAppPurchaseImages/{id}": {
+   "type": "inAppPurchaseImages",
+   "kind": "single"
+  },
+  "/v2/inAppPurchaseLocalizations/{id}": {
+   "type": "inAppPurchaseLocalizations",
+   "kind": "single"
+  },
+  "/v2/inAppPurchases/{id}": {
+   "type": "inAppPurchases",
+   "kind": "single"
+  },
+  "/v2/inAppPurchases/{id}/appStoreReviewScreenshot": {
+   "type": "inAppPurchaseAppStoreReviewScreenshots",
+   "kind": "single"
+  },
+  "/v2/inAppPurchases/{id}/content": {
+   "type": "inAppPurchaseContents",
+   "kind": "single"
+  },
+  "/v2/inAppPurchases/{id}/iapPriceSchedule": {
+   "type": "inAppPurchasePriceSchedules",
+   "kind": "single"
+  },
+  "/v2/inAppPurchases/{id}/images": {
+   "type": "inAppPurchaseImages",
+   "kind": "list"
+  },
+  "/v2/inAppPurchases/{id}/inAppPurchaseAvailability": {
+   "type": "inAppPurchaseAvailabilities",
+   "kind": "single"
+  },
+  "/v2/inAppPurchases/{id}/inAppPurchaseLocalizations": {
+   "type": "inAppPurchaseLocalizations",
+   "kind": "list"
+  },
+  "/v2/inAppPurchases/{id}/offerCodes": {
+   "type": "inAppPurchaseOfferCodes",
+   "kind": "list"
+  },
+  "/v2/inAppPurchases/{id}/pricePoints": {
+   "type": "inAppPurchasePricePoints",
+   "kind": "list"
+  },
+  "/v2/inAppPurchases/{id}/promotedPurchase": {
+   "type": "promotedPurchases",
+   "kind": "single"
+  },
+  "/v2/inAppPurchases/{id}/relationships/appStoreReviewScreenshot": {
+   "kind": "other"
+  },
+  "/v2/inAppPurchases/{id}/relationships/content": {
+   "kind": "other"
+  },
+  "/v2/inAppPurchases/{id}/relationships/iapPriceSchedule": {
+   "kind": "other"
+  },
+  "/v2/inAppPurchases/{id}/relationships/images": {
+   "kind": "other"
+  },
+  "/v2/inAppPurchases/{id}/relationships/inAppPurchaseAvailability": {
+   "kind": "other"
+  },
+  "/v2/inAppPurchases/{id}/relationships/inAppPurchaseLocalizations": {
+   "kind": "other"
+  },
+  "/v2/inAppPurchases/{id}/relationships/offerCodes": {
+   "kind": "other"
+  },
+  "/v2/inAppPurchases/{id}/relationships/pricePoints": {
+   "kind": "other"
+  },
+  "/v2/inAppPurchases/{id}/relationships/promotedPurchase": {
+   "kind": "other"
+  },
+  "/v2/inAppPurchases/{id}/relationships/versions": {
+   "kind": "other"
+  },
+  "/v2/inAppPurchases/{id}/versions": {
+   "type": "inAppPurchaseVersions",
+   "kind": "list"
+  },
+  "/v2/sandboxTesters": {
+   "type": "sandboxTesters",
+   "kind": "list"
+  },
+  "/v2/subscriptionGroupLocalizations/{id}": {
+   "type": "subscriptionGroupLocalizations",
+   "kind": "single"
+  },
+  "/v2/subscriptionImages/{id}": {
+   "type": "subscriptionImages",
+   "kind": "single"
+  },
+  "/v2/subscriptionLocalizations/{id}": {
+   "type": "subscriptionLocalizations",
+   "kind": "single"
+  },
+  "/v3/appPricePoints/{id}": {
+   "type": "appPricePoints",
+   "kind": "single"
+  },
+  "/v3/appPricePoints/{id}/equalizations": {
+   "type": "appPricePoints",
+   "kind": "list"
+  },
+  "/v3/appPricePoints/{id}/relationships/equalizations": {
+   "kind": "other"
+  }
+ }
+}

@@ -7,7 +7,9 @@ export const appleAccountSchema = z.object({
   keyId: z.string().min(1),
   issuerId: z.string().min(1),
   privateKey: z.string().min(1),
-  vendorNumber: z.string().trim().min(1).optional()
+  vendorNumber: z.string().trim().min(1).optional(),
+  /** Enables create_* / update_* / delete_* tools for this account. Omitted = false: read-only by default (PRD X1). */
+  allowWrites: z.boolean().optional()
 }).strict();
 
 const accountsSchema = z.array(appleAccountSchema).min(1);
@@ -17,6 +19,17 @@ export type AppleAccount = z.infer<typeof appleAccountSchema>;
 export type PublicAppleAccount = Pick<AppleAccount, "id"> & {
   toolPrefix: string;
 };
+
+/**
+ * True when write tools may be listed and called for this account: the account opts in with
+ * allowWrites and the global APPSTORE_MCP_READ_ONLY=true override is not set.
+ */
+export function writesEnabled(
+  account: Pick<AppleAccount, "allowWrites">,
+  env: NodeJS.ProcessEnv = process.env
+): boolean {
+  return account.allowWrites === true && env.APPSTORE_MCP_READ_ONLY?.trim().toLowerCase() !== "true";
+}
 
 export class AccountConfig {
   private readonly accountsById: Map<string, AppleAccount>;
