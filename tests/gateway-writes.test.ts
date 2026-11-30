@@ -37,14 +37,14 @@ describe("gateway write gating (PRD X1, X7)", () => {
     const fetchMock = mockFetch(() => new Response(null, { status: 204 }));
     const { client, names } = await connect({});
 
-    expect(names.has("acme__list_apps")).toBe(true);
-    expect(names.has("acme__create_beta_group")).toBe(false);
-    expect(names.has("acme__delete_beta_group")).toBe(false);
-    expect(names.has("acme__apple_api_write_request")).toBe(false);
+    expect(names.has("list_apps")).toBe(true);
+    expect(names.has("create_beta_group")).toBe(false);
+    expect(names.has("delete_beta_group")).toBe(false);
+    expect(names.has("apple_api_write_request")).toBe(false);
 
     const result = await client.callTool({
-      name: "acme__delete_beta_group",
-      arguments: { id: "g1", confirm: true }
+      name: "delete_beta_group",
+      arguments: { account: "acme", id: "g1", confirm: true }
     });
     expect(result.isError).toBe(true);
     expect(text(result)).toContain("writes are disabled");
@@ -53,12 +53,12 @@ describe("gateway write gating (PRD X1, X7)", () => {
 
   it("lists write tools with annotations when allowWrites is true", async () => {
     const { client, names } = await connect({ allowWrites: true });
-    expect(names.has("acme__create_beta_group")).toBe(true);
-    expect(names.has("acme__update_beta_group")).toBe(true);
-    expect(names.has("acme__apple_api_write_request")).toBe(true);
+    expect(names.has("create_beta_group")).toBe(true);
+    expect(names.has("update_beta_group")).toBe(true);
+    expect(names.has("apple_api_write_request")).toBe(true);
 
     const tools = (await client.listTools()).tools;
-    const del = tools.find((t) => t.name === "acme__delete_app_store_version_localization");
+    const del = tools.find((t) => t.name === "delete_app_store_version_localization");
     expect(del?.annotations).toMatchObject({ readOnlyHint: false, destructiveHint: true, idempotentHint: true });
     // internal fields never leak over MCP
     expect(del).not.toHaveProperty("execute");
@@ -69,8 +69,8 @@ describe("gateway write gating (PRD X1, X7)", () => {
     const fetchMock = mockFetch(() => new Response(null, { status: 204 }));
     const { client } = await connect({ allowWrites: true });
     const result = await client.callTool({
-      name: "acme__delete_app_store_version_localization",
-      arguments: { id: "loc-1" }
+      name: "delete_app_store_version_localization",
+      arguments: { account: "acme", id: "loc-1" }
     });
     expect(result.isError).toBe(true);
     expect(text(result)).toContain("confirm: true");
@@ -81,8 +81,8 @@ describe("gateway write gating (PRD X1, X7)", () => {
     const fetchMock = mockFetch(() => new Response(null, { status: 204 }));
     const { client } = await connect({ allowWrites: true });
     const result = await client.callTool({
-      name: "acme__delete_app_store_version_localization",
-      arguments: { id: "loc-1", confirm: true }
+      name: "delete_app_store_version_localization",
+      arguments: { account: "acme", id: "loc-1", confirm: true }
     });
     expect(result.isError).toBeFalsy();
     expect(JSON.parse(text(result))).toEqual({
@@ -103,26 +103,38 @@ describe("gateway write gating (PRD X1, X7)", () => {
     );
     const { client } = await connect({ allowWrites: true });
     const result = await client.callTool({
-      name: "acme__create_beta_group",
-      arguments: { name: "QA", appId: "app-1" }
+      name: "create_beta_group",
+      arguments: { account: "acme", name: "QA", appId: "app-1" }
     });
     expect(result.isError).toBe(true);
     expect(text(result)).toContain("update_beta_group");
     expect(text(result)).not.toContain("jwt");
   });
 
-  it("APPSTORE_MCP_READ_ONLY=true overrides allowWrites", async () => {
-    const { names } = await connect({ allowWrites: true, env: { APPSTORE_MCP_READ_ONLY: "true" } });
-    expect(names.has("acme__create_beta_group")).toBe(false);
-    expect(names.has("acme__list_apps")).toBe(true);
+  it("allowWrites is decided per account", async () => {
+    const accounts = new AccountConfig([
+      { ...testAccount(), id: "writer", allowWrites: true },
+      { ...testAccount(), id: "reader" }
+    ]);
+    const server = createGatewayMcpServer({ accounts, appleClients: new AppleClientManager(), env: {} });
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    const client = new Client({ name: "test", version: "1.0.0" });
+    await Promise.all([server.connect(serverTransport), client.connect(clientTransport)]);
+
+    const result = await client.callTool({
+      name: "delete_beta_group",
+      arguments: { account: "reader", id: "g1", confirm: true }
+    });
+    expect(result.isError).toBe(true);
+    expect(text(result)).toContain('writes are disabled for account "reader"');
   });
 
   it("APPSTORE_MCP_MODULES limits write tools to the chosen modules but keeps reads", async () => {
     const { names } = await connect({ allowWrites: true, env: { APPSTORE_MCP_MODULES: "testflight" } });
-    expect(names.has("acme__create_beta_group")).toBe(true);
-    expect(names.has("acme__create_app_store_version_localization")).toBe(false);
-    expect(names.has("acme__delete_certificate")).toBe(false);
-    expect(names.has("acme__list_apps")).toBe(true);
+    expect(names.has("create_beta_group")).toBe(true);
+    expect(names.has("create_app_store_version_localization")).toBe(false);
+    expect(names.has("delete_certificate")).toBe(false);
+    expect(names.has("list_apps")).toBe(true);
   });
 });
 

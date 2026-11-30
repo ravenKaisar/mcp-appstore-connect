@@ -21,6 +21,7 @@
     "start:stdio": "node dist/src/stdio.js",
     "test": "vitest run",
     "validate:config": "tsx src/scripts/validateConfig.ts",
+    "hash-token": "node scripts/hash-token.mjs",
     "prepublishOnly": "pnpm run build && pnpm test"
   },
   "publishConfig": {

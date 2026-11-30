@@ -3,6 +3,7 @@ import type { CallToolResult, Tool } from "@modelcontextprotocol/sdk/types.js";
 import type { AppleApiClient, QueryParams } from "../client.js";
 import { resourceArray, resourceSummary, singleResource } from "../client.js";
 import { READ_ONLY_ANNOTATIONS, type AppleToolDefinition } from "./types.js";
+import { manualToolModule } from "./access.js";
 import {
   appleApiRequestTool,
   appleApiWriteRequestTool,
@@ -944,6 +945,8 @@ const READ_TOOLS: AppleToolDefinition[] = [
 ].map((tool) => ({
   ...tool,
   kind: "read" as const,
+  action: "read" as const,
+  module: tool.module ?? manualToolModule(tool.name),
   annotations: { ...READ_ONLY_ANNOTATIONS, ...tool.annotations }
 }));
 
@@ -955,8 +958,11 @@ const READ_TOOLS: AppleToolDefinition[] = [
  */
 export const APPLE_TOOL_DEFINITIONS: AppleToolDefinition[] = [
   ...READ_TOOLS,
-  ...createWriteResourceTools(new Set([...READ_TOOLS.map((tool) => tool.name), appleApiWriteRequestTool.name])),
-  appleApiWriteRequestTool
+  ...createWriteResourceTools(new Set([...READ_TOOLS.map((tool) => tool.name), appleApiWriteRequestTool.name])).map(
+    (tool) => ({ ...tool, action: tool.operation })
+  ),
+  // Action is resolved per call from method + path (PRD P6, see access.ts resolveWriteRequest).
+  { ...appleApiWriteRequestTool, module: "other" }
 ];
 
 const TOOLS_BY_NAME = new Map(APPLE_TOOL_DEFINITIONS.map((tool) => [tool.name, tool]));

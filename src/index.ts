@@ -1,21 +1,26 @@
 import { AppleClientManager } from "./apple/client.js";
+import { loadAccessPolicy } from "./config/accessPolicy.js";
 import { loadAccountsFromEnv } from "./config/accounts.js";
 import { createHttpApp } from "./http/app.js";
+import { createAuditSinkFromEnv } from "./mcp/audit.js";
 
 const port = Number.parseInt(process.env.PORT ?? "3000", 10);
 const serverToken = process.env.MCP_SERVER_TOKEN;
 
-if (!serverToken) {
+const accounts = loadConfigOrExit();
+const policy = loadPolicyOrExit();
+
+if (!serverToken && !policy) {
   console.error(JSON.stringify({
     error: "Invalid gateway configuration",
-    message: "Set MCP_SERVER_TOKEN"
+    message: "Set MCP_SERVER_TOKEN or APPSTORE_MCP_ACCESS_FILE"
   }));
   process.exit(1);
 }
 
-const accounts = loadConfigOrExit();
 const appleClients = new AppleClientManager();
-const app = createHttpApp({ accounts, serverToken, appleClients });
+const auditSink = createAuditSinkFromEnv(process.env, Boolean(policy));
+const app = createHttpApp({ accounts, serverToken, policy, auditSink, appleClients });
 
 app.listen(port, () => {
   console.info(JSON.stringify({
@@ -44,6 +49,18 @@ function loadConfigOrExit() {
   } catch (error) {
     console.error(JSON.stringify({
       error: "Invalid gateway configuration",
+      message: formatConfigError(error)
+    }));
+    process.exit(1);
+  }
+}
+
+function loadPolicyOrExit() {
+  try {
+    return loadAccessPolicy(process.env, accounts.listPublicAccounts().map((account) => account.id));
+  } catch (error) {
+    console.error(JSON.stringify({
+      error: "Invalid access policy",
       message: formatConfigError(error)
     }));
     process.exit(1);

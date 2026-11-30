@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { APPLE_TOOL_DEFINITIONS, MANUAL_TOOL_NAMES } from "../../src/apple/tools/index.js";
+import { MODULE_IDS, TOOL_ACTIONS } from "../../src/config/modules.js";
 import { READ_RESOURCE_TABLES } from "../../src/apple/tools/resources/index.js";
 import { APPLE_GET_PATHS } from "../../src/apple/tools/resources/getPaths.js";
 import { WRITE_RESOURCE_TABLES } from "../../src/apple/tools/resources/writeTables.js";
@@ -106,3 +107,29 @@ describe("write coverage (PRD Steps 2-4, T6)", () => {
     expect(toolNames.size).toBe(APPLE_TOOL_DEFINITIONS.length);
   });
 });
+
+describe("access metadata (PRD P6)", () => {
+  it("every tool has a known module", () => {
+    const bad = APPLE_TOOL_DEFINITIONS.filter(
+      (tool) => !(MODULE_IDS as readonly string[]).includes(tool.module ?? "")
+    ).map((tool) => `${tool.name}: ${tool.module}`);
+    expect(bad).toEqual([]);
+  });
+
+  it("every tool except apple_api_write_request has an action matching its kind", () => {
+    const bad: string[] = [];
+    for (const tool of APPLE_TOOL_DEFINITIONS) {
+      if (tool.name === "apple_api_write_request") {
+        if (tool.action !== undefined) bad.push(`${tool.name}: ${tool.action}`);
+        continue;
+      }
+      const ok =
+        tool.action !== undefined &&
+        (TOOL_ACTIONS as readonly string[]).includes(tool.action) &&
+        (tool.kind === "write") === (tool.action !== "read");
+      if (!ok) bad.push(`${tool.name}: ${tool.kind}/${tool.action}`);
+    }
+    expect(bad).toEqual([]);
+  });
+});
+

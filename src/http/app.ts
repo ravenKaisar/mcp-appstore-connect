@@ -4,15 +4,25 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import type { AppleClientManager } from "../apple/client.js";
 import type { AccountConfig } from "../config/accounts.js";
 import { createGatewayMcpServer } from "../mcp/server.js";
-import { requireBearerToken } from "./auth.js";
+import { READ_ONLY_USER, type AccessPolicy } from "../config/accessPolicy.js";
+import type { AuditSink } from "../mcp/audit.js";
+import { accessUserOf, requireBearerToken } from "./auth.js";
 
 type CreateHttpAppOptions = {
   accounts: AccountConfig;
-  serverToken: string;
+  /** Shared token; required when no policy is set. */
+  serverToken?: string;
+  /** PRD P6 role policy. When set, each bearer token must belong to a policy user. */
+  policy?: AccessPolicy;
+  auditSink?: AuditSink;
   appleClients: AppleClientManager;
 };
 
 export function createHttpApp(options: CreateHttpAppOptions) {
+  const auth = options.policy ?? options.serverToken;
+  if (!auth) {
+    throw new Error("createHttpApp needs serverToken or policy");
+  }
   const app = express();
   app.disable("x-powered-by");
   app.use(express.json({ limit: "1mb" }));
@@ -22,10 +32,13 @@ export function createHttpApp(options: CreateHttpAppOptions) {
     res.json({
       status: "ok",
       accounts: options.accounts.listPublicAccounts().length,
-      auth: {
-        tokenConfigured: Boolean(options.serverToken),
-        tokenLength: options.serverToken.length
-      }
+      auth: options.policy
+        ? { mode: "policy", users: options.policy.users.length }
+        : {
+            mode: "token",
+            tokenConfigured: Boolean(options.serverToken),
+            tokenLength: options.serverToken?.length ?? 0
+          }
     });
   });
 
@@ -40,7 +53,7 @@ export function createHttpApp(options: CreateHttpAppOptions) {
     });
   });
 
-  app.all("/mcp", requireBearerToken(options.serverToken), async (req: Request, res: Response) => {
+  app.all("/mcp", requireBearerToken(auth), async (req: Request, res: Response) => {
     try {
       console.info(JSON.stringify({
         event: "mcp_request_start",
@@ -55,7 +68,9 @@ export function createHttpApp(options: CreateHttpAppOptions) {
 
       const server = createGatewayMcpServer({
         accounts: options.accounts,
-        appleClients: options.appleClients
+        appleClients: options.appleClients,
+        user: options.policy ? (accessUserOf(res) ?? READ_ONLY_USER) : undefined,
+        auditSink: options.auditSink
       });
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: undefined,

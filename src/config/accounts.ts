@@ -16,42 +16,23 @@ const accountsSchema = z.array(appleAccountSchema).min(1);
 
 export type AppleAccount = z.infer<typeof appleAccountSchema>;
 
-export type PublicAppleAccount = Pick<AppleAccount, "id"> & {
-  toolPrefix: string;
-};
+export type PublicAppleAccount = Pick<AppleAccount, "id">;
 
-/**
- * True when write tools may be listed and called for this account: the account opts in with
- * allowWrites and the global APPSTORE_MCP_READ_ONLY=true override is not set.
- */
-export function writesEnabled(
-  account: Pick<AppleAccount, "allowWrites">,
-  env: NodeJS.ProcessEnv = process.env
-): boolean {
-  return account.allowWrites === true && env.APPSTORE_MCP_READ_ONLY?.trim().toLowerCase() !== "true";
+/** True when write tools may be listed and called for this account (allowWrites: true). */
+export function writesEnabled(account: Pick<AppleAccount, "allowWrites">): boolean {
+  return account.allowWrites === true;
 }
 
 export class AccountConfig {
   private readonly accountsById: Map<string, AppleAccount>;
-  private readonly accountIdsByToolPrefix: Map<string, string>;
 
   constructor(accounts: AppleAccount[]) {
     const ids = new Set<string>();
-    const prefixes = new Map<string, string>();
     for (const account of accounts) {
       if (ids.has(account.id)) {
         throw new Error(`Duplicate Apple account id: ${account.id}`);
       }
-      const toolPrefix = toAccountToolPrefix(account.id);
-      const existingAccountId = prefixes.get(toolPrefix);
-      if (existingAccountId) {
-        throw new Error(
-          `Apple account ids "${existingAccountId}" and "${account.id}" resolve to the same tool prefix "${toolPrefix}"`
-        );
-      }
-
       ids.add(account.id);
-      prefixes.set(toolPrefix, account.id);
     }
 
     this.accountsById = new Map(accounts.map((account) => [
@@ -61,14 +42,10 @@ export class AccountConfig {
         privateKey: normalizePrivateKey(account.privateKey)
       }
     ]));
-    this.accountIdsByToolPrefix = prefixes;
   }
 
   listPublicAccounts(): PublicAppleAccount[] {
-    return [...this.accountsById.values()].map((account) => ({
-      id: account.id,
-      toolPrefix: toAccountToolPrefix(account.id)
-    }));
+    return [...this.accountsById.values()].map((account) => ({ id: account.id }));
   }
 
   getAccount(accountId: string): AppleAccount {
@@ -79,32 +56,9 @@ export class AccountConfig {
     return account;
   }
 
-  getAccountByToolPrefix(toolPrefix: string): AppleAccount {
-    const accountId = this.accountIdsByToolPrefix.get(toolPrefix);
-    if (!accountId) {
-      throw new Error(`Unknown Apple account tool prefix: ${toolPrefix}`);
-    }
-    return this.getAccount(accountId);
-  }
-
   hasAccount(accountId: string): boolean {
     return this.accountsById.has(accountId);
   }
-}
-
-export function toAccountToolPrefix(accountId: string): string {
-  const toolPrefix = accountId
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9_-]+/g, "_")
-    .replace(/_+/g, "_")
-    .replace(/^[-_]+|[-_]+$/g, "");
-
-  if (!toolPrefix) {
-    throw new Error(`Apple account id "${accountId}" does not contain any tool-name-safe characters`);
-  }
-
-  return toolPrefix;
 }
 
 export function loadAccountsFromEnv(env: NodeJS.ProcessEnv = process.env): AccountConfig {

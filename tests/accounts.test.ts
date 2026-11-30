@@ -7,7 +7,6 @@ import {
   loadAccountsFromBase64Env,
   loadAccountsFromEnv,
   normalizePrivateKey,
-  toAccountToolPrefix,
   validateApplePrivateKey
 } from "../src/config/accounts.js";
 
@@ -26,12 +25,7 @@ describe("AccountConfig", () => {
     } as NodeJS.ProcessEnv);
 
     expect(config.getAccount("production").keyId).toBe("KEY123");
-    expect(config.listPublicAccounts()).toEqual([
-      {
-        id: "production",
-        toolPrefix: "production"
-      }
-    ]);
+    expect(config.listPublicAccounts()).toEqual([{ id: "production" }]);
   });
 
   it("allows optional vendorNumber without exposing it in public account metadata", () => {
@@ -41,12 +35,7 @@ describe("AccountConfig", () => {
     } as NodeJS.ProcessEnv);
 
     expect(config.getAccount("production").vendorNumber).toBe("12345678");
-    expect(config.listPublicAccounts()).toEqual([
-      {
-        id: "production",
-        toolPrefix: "production"
-      }
-    ]);
+    expect(config.listPublicAccounts()).toEqual([{ id: "production" }]);
   });
 
   it("rejects APPLE_ACCOUNTS_JSON", () => {
@@ -62,12 +51,7 @@ describe("AccountConfig", () => {
     } as NodeJS.ProcessEnv);
 
     expect(config.getAccount("production").issuerId).toBe("issuer-id");
-    expect(config.listPublicAccounts()).toEqual([
-      {
-        id: "production",
-        toolPrefix: "production"
-      }
-    ]);
+    expect(config.listPublicAccounts()).toEqual([{ id: "production" }]);
   });
 
   it("rejects malformed base64 APPLE_ACCOUNTS", () => {
@@ -85,26 +69,14 @@ describe("AccountConfig", () => {
     expect(() => config.getAccount("missing")).toThrow("Unknown Apple account id: missing");
   });
 
-  it("supports display-style account IDs by generating tool-safe prefixes", () => {
+  it("accepts display-style account IDs verbatim", () => {
     const file = writeAccountsFile([{ ...account, id: "Mahbub Mohammad Anwar" }]);
     const config = loadAccountsFromEnv({
       APPLE_ACCOUNTS_FILE: file
     } as NodeJS.ProcessEnv);
 
-    expect(config.listPublicAccounts()).toEqual([
-      {
-        id: "Mahbub Mohammad Anwar",
-        toolPrefix: "mahbub_mohammad_anwar"
-      }
-    ]);
-    expect(config.getAccountByToolPrefix("mahbub_mohammad_anwar").id).toBe("Mahbub Mohammad Anwar");
-  });
-
-  it("rejects duplicate generated tool prefixes", () => {
-    expect(() => new AccountConfig([
-      { ...account, id: "Client A" },
-      { ...account, id: "client_a" }
-    ])).toThrow("resolve to the same tool prefix");
+    expect(config.listPublicAccounts()).toEqual([{ id: "Mahbub Mohammad Anwar" }]);
+    expect(config.hasAccount("Mahbub Mohammad Anwar")).toBe(true);
   });
 
   it("rejects removed default app fields", () => {
@@ -117,12 +89,6 @@ describe("AccountConfig", () => {
     expect(() => loadAccountsFromEnv({
       APPLE_ACCOUNTS_FILE: file
     } as NodeJS.ProcessEnv)).toThrow("Unrecognized key");
-  });
-});
-
-describe("toAccountToolPrefix", () => {
-  it("normalizes account IDs for MCP tool names", () => {
-    expect(toAccountToolPrefix("Mahbub Mohammad Anwar")).toBe("mahbub_mohammad_anwar");
   });
 });
 

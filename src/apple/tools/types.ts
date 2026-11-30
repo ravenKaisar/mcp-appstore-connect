@@ -1,12 +1,15 @@
 import type { Tool } from "@modelcontextprotocol/sdk/types.js";
 import type { AppleApiClient } from "../client.js";
+import type { ToolAction } from "../../config/modules.js";
 
 export type AppleToolDefinition = Tool & {
   execute: (client: AppleApiClient, args: unknown) => Promise<unknown>;
-  /** "write" tools are gated by allowWrites / APPSTORE_MCP_READ_ONLY (PRD T2). Defaults to "read". */
+  /** "write" tools are gated by the account's allowWrites (PRD T2). Defaults to "read". */
   kind?: "read" | "write";
   /** PRD module id, used by the APPSTORE_MCP_MODULES write filter (PRD T7). */
   module?: string;
+  /** PRD P6 action checked against the caller's roles. Unset only on apple_api_write_request (resolved per call). */
+  action?: ToolAction;
 };
 
 export const APPLE_API_ORIGIN = "https://api.appstoreconnect.apple.com";

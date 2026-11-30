@@ -1,20 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addGatewayErrorHint, addGatewayInputSchemaHints } from "../src/gateway/errorHints.js";
 import { redactSecrets } from "../src/gateway/redact.js";
-import { parseGatewayToolName, toGatewayToolName } from "../src/gateway/toolNames.js";
-
-describe("gateway tool names", () => {
-  it("prefixes and parses account-scoped tool names", () => {
-    const name = toGatewayToolName("client_a", "list_apps");
-
-    expect(name).toBe("client_a__list_apps");
-    expect(parseGatewayToolName(name)).toEqual({
-      accountPrefix: "client_a",
-      toolName: "list_apps"
-    });
-  });
-});
-
 describe("redactSecrets", () => {
   it("redacts secret-like response fields", () => {
     const redacted = redactSecrets({
