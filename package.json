@@ -1,6 +1,7 @@
 {
   "name": "@kaisar/mcp-appstore-connect",
   "version": "1.0.0",
+  "license": "MIT",
   "description": "App Store Connect MCP server with stdio and remote HTTP gateway modes.",
   "type": "module",
   "main": "dist/src/index.js",
