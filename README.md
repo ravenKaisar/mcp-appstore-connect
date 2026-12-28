@@ -345,3 +345,7 @@ Sales and Trends reports require Apple report filters and a numeric Vendor Numbe
 App lookup errors for values like `com.example.app`
 
 Most App Store Connect API app endpoints expect the numeric app resource ID returned by `list_apps`, not the bundle ID.
+
+## License
+
+[MIT](LICENSE)
